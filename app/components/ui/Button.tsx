@@ -5,8 +5,8 @@ type Variant = "primary" | "ghost" | "subtle";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-signal text-ink hover:bg-paper shadow-[0_0_40px_-8px_var(--color-signal)] hover:shadow-[0_0_60px_-6px_var(--color-signal)]",
-  ghost: "border border-line text-paper hover:border-signal/60 hover:text-signal",
+    "bg-signal text-ink hover:bg-paper shadow-[0_0_30px_-10px_var(--color-signal)] hover:shadow-[0_0_40px_-8px_var(--color-signal)]",
+  ghost: "border border-line bg-surface/40 text-paper hover:border-signal/60 hover:text-signal",
   subtle: "text-mist hover:text-signal",
 };
 

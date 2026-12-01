@@ -5,12 +5,12 @@ import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
-const SIGNAL = new THREE.Color("#22e1ff");
-const AQUA = new THREE.Color("#2de2b6");
-const SUN = new THREE.Color("#f6c453");
-const WHITE = new THREE.Color("#ffffff");
-const EDGE = SIGNAL.clone().multiplyScalar(0.22);
-const EDGE_HOT = SIGNAL.clone().multiplyScalar(1.4);
+const SIGNAL = new THREE.Color("#e6a968");
+const AQUA = new THREE.Color("#78b8a0");
+const SUN = new THREE.Color("#f0c975");
+const WHITE = new THREE.Color("#f4efe6");
+const EDGE = SIGNAL.clone().multiplyScalar(0.18);
+const EDGE_HOT = SIGNAL.clone().multiplyScalar(1.1);
 
 type Graph = {
   positions: THREE.Vector3[];
@@ -267,7 +267,7 @@ export default function AgentGraph({ onReady }: { onReady?: () => void }) {
         <Network count={mobile ? 54 : 110} packetCount={mobile ? 18 : 42} />
         {!mobile && (
           <EffectComposer multisampling={4}>
-            <Bloom mipmapBlur intensity={1.1} luminanceThreshold={0.25} luminanceSmoothing={0.2} radius={0.7} />
+            <Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.3} luminanceSmoothing={0.25} radius={0.65} />
           </EffectComposer>
         )}
       </Canvas>

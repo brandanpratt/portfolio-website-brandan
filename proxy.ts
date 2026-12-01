@@ -1,7 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// Site is under maintenance: only the homepage is reachable.
+// Site is under maintenance in production: only the homepage is reachable.
 export function proxy(request: NextRequest) {
+  if (process.env.NODE_ENV === "development") {
+    return NextResponse.next();
+  }
+
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith("/api/")) {

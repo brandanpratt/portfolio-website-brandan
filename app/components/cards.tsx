@@ -140,20 +140,20 @@ export function TechMarquee() {
   );
 }
 
-export function CtaBand({ title = "Have a problem AI could solve?", body }: { title?: string; body?: string }) {
+export function CtaBand({ title = "Have an idea or bottleneck in mind?", body }: { title?: string; body?: string }) {
   return (
     <section className="container-page py-24">
       <Reveal>
         <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface px-6 py-16 text-center md:px-16 md:py-24">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,color-mix(in_oklab,var(--color-signal)_22%,transparent),transparent)]" />
-          <p className="eyebrow relative mb-5">Free 30-minute discovery call</p>
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_80%_at_50%_0%,color-mix(in_oklab,var(--color-signal)_18%,transparent),transparent)]" />
+          <p className="eyebrow relative mb-5">Free 30-minute intro chat</p>
           <h2 className="relative mx-auto max-w-3xl text-4xl font-medium tracking-tight text-paper md:text-6xl">{title}</h2>
-          <p className="relative mx-auto mt-6 max-w-xl text-lg text-fog">
-            {body ?? "Tell me what's slowing your business down. You'll leave the call with ideas you can use — whether or not we work together."}
+          <p className="relative mx-auto mt-6 max-w-xl text-lg leading-relaxed text-fog">
+            {body ?? "Tell me what you're building or what's slowing your team down. You'll leave with practical ideas you can use — whether or not we work together."}
           </p>
           <div className="relative mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/contact">Book a call <Arrow /></ButtonLink>
-            <ButtonLink href="/services" variant="ghost">See packages</ButtonLink>
+            <ButtonLink href="/contact">Say hello <Arrow /></ButtonLink>
+            <ButtonLink href="/services" variant="ghost">See how I work</ButtonLink>
           </div>
         </div>
       </Reveal>

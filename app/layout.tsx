@@ -3,6 +3,10 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL, site } from "./data/site";
+import { Header } from "./components/layout/Header";
+import { Footer } from "./components/layout/Footer";
+import { SmoothScroll } from "./components/layout/SmoothScroll";
+import { AskBrandan } from "./components/chat/AskBrandan";
 import { JsonLd, siteGraph } from "./lib/jsonld";
 import "./globals.css";
 
@@ -16,7 +20,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#05070a",
+  themeColor: "#11100e",
   colorScheme: "dark",
 };
 
@@ -81,7 +85,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <JsonLd data={siteGraph} />
+        <SmoothScroll />
+        <Header />
         <main id="main">{children}</main>
+        <Footer />
+        <AskBrandan />
         <Analytics />
         <SpeedInsights />
       </body>

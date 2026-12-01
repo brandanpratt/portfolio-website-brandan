@@ -30,8 +30,8 @@ export function HeroScene() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Static backdrop: always present, and the full experience for reduced motion / no WebGL. */}
-      <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_60%_45%,color-mix(in_oklab,var(--color-signal)_16%,transparent),transparent_70%),radial-gradient(40%_40%_at_25%_70%,color-mix(in_oklab,var(--color-aqua)_10%,transparent),transparent_70%)]" />
-      <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(70%_60%_at_50%_45%,black,transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_65%_42%,color-mix(in_oklab,var(--color-signal)_14%,transparent),transparent_70%),radial-gradient(45%_45%_at_20%_75%,color-mix(in_oklab,var(--color-aqua)_9%,transparent),transparent_70%)]" />
+      <div className="absolute inset-0 opacity-[0.04] [background-image:radial-gradient(var(--color-paper)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(70%_60%_at_55%_45%,black,transparent)]" />
       {show3d && (
         <div className={`absolute inset-0 transition-opacity duration-[1500ms] ${ready ? "opacity-100" : "opacity-0"}`}>
           <AgentGraph onReady={() => setReady(true)} />

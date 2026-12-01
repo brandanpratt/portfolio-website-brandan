@@ -9,13 +9,13 @@ export function Footer() {
       <div className="container-page py-20">
         <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="eyebrow mb-5">Let&apos;s build</p>
+            <p className="eyebrow mb-5">Say hello</p>
             <Link href="/contact" className="group inline-flex items-end gap-4 text-4xl font-medium tracking-tight text-paper md:text-6xl">
-              Start a project
+              Let&apos;s talk
               <Arrow className="mb-2 h-8 w-8 transition-transform group-hover:translate-x-2 group-hover:text-signal" />
             </Link>
-            <p className="mt-6 max-w-sm text-fog">
-              {site.location}. Working with clients across the Caribbean and worldwide. {payments.summary}
+            <p className="mt-6 max-w-sm leading-relaxed text-fog">
+              Based in {site.location}, working remotely with founders and teams everywhere. {payments.summary}
             </p>
           </div>
 

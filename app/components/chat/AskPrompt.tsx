@@ -26,7 +26,7 @@ export function AskPrompt() {
           className="flex-1 rounded-full border border-line bg-ink/70 px-6 py-4 text-paper placeholder:text-fog focus:border-signal/60 focus:outline-none"
         />
         <button type="submit" className="rounded-full bg-signal px-6 py-4 text-sm font-medium text-ink transition-colors hover:bg-paper">
-          Ask the agent
+          Ask anything
         </button>
       </form>
       <div className="relative mt-5 flex flex-wrap gap-2">

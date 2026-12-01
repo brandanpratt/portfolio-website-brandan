@@ -57,11 +57,11 @@ export function Header() {
             onClick={() => track("book_call_click", { location: "header" })}
             className={buttonClass("primary", "hidden !py-2.5 sm:inline-flex")}
           >
-            Book a call
+            Say hello
           </Link>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface/60 md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpenOn(open ? null : pathname)}
@@ -82,7 +82,7 @@ export function Header() {
             </Link>
           ))}
           <Link href="/contact" className={buttonClass("primary", "mt-5")}>
-            Book a call
+            Say hello
           </Link>
         </nav>
       )}

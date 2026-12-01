@@ -111,7 +111,7 @@ export function AskBrandan() {
         }}
         aria-expanded={open}
         aria-controls="ask-brandan"
-        className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-signal/40 bg-ink/85 py-2 pl-2 pr-5 text-sm text-paper shadow-[0_0_40px_-10px_var(--color-signal)] backdrop-blur-xl transition-all hover:border-signal md:bottom-8 md:right-8"
+        className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-signal/35 bg-surface/90 py-2 pl-2 pr-5 text-sm text-paper shadow-[0_12px_36px_-10px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all hover:border-signal md:bottom-8 md:right-8"
       >
         <span className="grid h-9 w-9 place-items-center rounded-full bg-signal text-ink">
           {open ? (
