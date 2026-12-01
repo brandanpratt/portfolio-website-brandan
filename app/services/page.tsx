@@ -6,9 +6,9 @@ import { Reveal } from "../components/ui/Reveal";
 import { JsonLd } from "../lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "AI Consulting, Agents & Web Development Services",
+  title: "Software Development Services",
   description:
-    "AI readiness audits, custom AI agents and automation, web and app development, and fractional CTO advisory. Transparent starting prices. Bahamas-based, working worldwide. Crypto accepted.",
+    "Full-stack web applications, REST APIs, backend systems, practical AI features, and architecture reviews by Brandan Pratt.",
   alternates: { canonical: "/services" },
 };
 
@@ -23,9 +23,9 @@ export default function ServicesPage() {
         }}
       />
       <PageHeader
-        eyebrow="Services & pricing"
-        title={<>Advice you can act on. <Serif>Software that ships.</Serif></>}
-        intro="Start with strategy, go straight to building, or keep me on as your technical partner. Every engagement begins with a free discovery call and a fixed quote."
+        eyebrow="Services"
+        title={<>Software built <Serif>properly.</Serif></>}
+        intro="From full-stack web apps and API integrations to architecture reviews. Every project starts with a straightforward intro call and a fixed quote."
       />
 
       <section className="container-page pb-12">

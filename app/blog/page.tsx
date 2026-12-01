@@ -4,9 +4,9 @@ import { CtaBand, PostCard } from "../components/cards";
 import { PageHeader, Serif } from "../components/ui/Section";
 
 export const metadata: Metadata = {
-  title: "Insights on AI for Business",
+  title: "Writing",
   description:
-    "Practical writing on AI agents, automation and software for startups and small businesses, from a Caribbean-based AI consultant and engineer.",
+    "Notes on software development, web architecture, and practical AI from Brandan Pratt.",
   alternates: { canonical: "/blog" },
 };
 
@@ -15,9 +15,9 @@ export default function BlogIndex() {
   return (
     <>
       <PageHeader
-        eyebrow="Insights"
-        title={<>Notes on <Serif>AI in business</Serif></>}
-        intro="Practical, hype-free writing on where AI and software actually move the needle for growing businesses."
+        eyebrow="Writing"
+        title={<>Notes on <Serif>building software.</Serif></>}
+        intro="Practical notes on web engineering, shipping faster, and using AI tools without the hype."
       />
       <section className="container-page">
         <div className="border-b border-line">

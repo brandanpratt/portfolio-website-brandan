@@ -13,19 +13,19 @@ import { AskPrompt } from "./components/chat/AskPrompt";
 
 const principles = [
   {
-    k: "01 · Grounded",
-    title: "Built for real production",
-    body: "From national government portals to client SaaS, I focus on software that stays fast, maintainable, and easy for your team to own.",
+    k: "01 · Full-Stack",
+    title: "End-to-end ownership",
+    body: "From SQL schemas and REST APIs to responsive interfaces and Linux deployments, I like understanding and owning the whole system.",
   },
   {
-    k: "02 · Practical",
-    title: "AI where it actually helps",
-    body: "No hype or bolted-on chatbots. I use AI to automate real bottlenecks, speed up delivery, and build tools people genuinely enjoy using.",
+    k: "02 · Production-tested",
+    title: "Built to hold up",
+    body: "Five years across insurance, SaaS, and national government portals taught me to care about clarity, security, and code the next developer can read.",
   },
   {
     k: "03 · Collaborative",
-    title: "Direct, human communication",
-    body: "You work directly with me from first sketch to launch — clear updates, honest tradeoffs, and full overlap on US Eastern time.",
+    title: "Direct communication",
+    body: "Honest tradeoffs, realistic timelines, and US Eastern time overlap — whether I'm joining your engineering team or shipping a project solo.",
   },
 ];
 
@@ -41,27 +41,27 @@ export default function Home() {
           <div className="animate-rise">
             <p className="eyebrow mb-7 inline-flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-full bg-aqua" aria-hidden />
-              {site.location} · {site.availability}
+              {site.location} · Software Developer
             </p>
           </div>
           <div className="animate-rise [animation-delay:100ms]">
             <h1 className="max-w-5xl text-[clamp(2.5rem,7.2vw,6.5rem)] font-medium leading-[0.98] tracking-[-0.03em] text-paper">
               Hi, I&apos;m Brandan. <br className="hidden sm:block" />
-              I build <Serif>thoughtful</Serif> software &amp; AI.
+              I build <Serif>reliable</Serif> software for the web.
             </h1>
           </div>
           <div className="animate-rise [animation-delay:200ms]">
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
-              I&apos;m a software engineer and AI consultant partnering with founders and growing teams across the
-              Caribbean and remotely worldwide to turn ideas into fast, reliable web apps, automations, and AI tools.
+              I&apos;m a full-stack software developer with {site.yearsExperience}+ years of experience shipping web
+              applications, REST APIs, and national digital services — from Nassau to teams worldwide.
             </p>
           </div>
           <div className="mt-10 flex animate-rise flex-col gap-3 [animation-delay:300ms] sm:flex-row">
-            <ButtonLink href="/contact">
-              Start a conversation <Arrow />
+            <ButtonLink href="/work">
+              See my work <Arrow />
             </ButtonLink>
-            <ButtonLink href="/work" variant="ghost">
-              Explore my work
+            <ButtonLink href="/contact" variant="ghost">
+              Get in touch
             </ButtonLink>
           </div>
           <div className="animate-rise [animation-delay:420ms]">
@@ -75,8 +75,8 @@ export default function Home() {
                 <dt className="mt-1 text-xs text-fog md:text-sm">built for national government</dt>
               </div>
               <div>
-                <dd className="text-2xl font-medium text-paper md:text-3xl">US Eastern</dd>
-                <dt className="mt-1 text-xs text-fog md:text-sm">Nassau-based, working globally</dt>
+                <dd className="text-2xl font-medium text-paper md:text-3xl">Full-stack</dd>
+                <dt className="mt-1 text-xs text-fog md:text-sm">TypeScript, React, Laravel &amp; SQL</dt>
               </div>
             </dl>
           </div>
@@ -91,10 +91,10 @@ export default function Home() {
         eyebrow="Selected work"
         title={
           <>
-            Things I&apos;ve <Serif>shipped.</Serif>
+            Things I&apos;ve <Serif>built.</Serif>
           </>
         }
-        intro="A few recent projects across AI products, internal tools, and public-sector systems."
+        intro="A few recent projects across web applications, internal platforms, and data systems."
       >
         <div className="grid gap-10 md:grid-cols-2">
           {featuredProjects.map((project, i) => (
@@ -113,13 +113,13 @@ export default function Home() {
       {/* Services */}
       <Section
         id="services"
-        eyebrow="Working together"
+        eyebrow="How I can help"
         title={
           <>
-            Advise, build, or <Serif>both.</Serif>
+            Software built <Serif>end to end.</Serif>
           </>
         }
-        intro="Clear packages with transparent starting prices. Every engagement starts with a relaxed 30-minute chat and ends with a fixed quote."
+        intro="Whether you need a web app built from scratch, an API integration, or an experienced developer to help untangle an existing codebase."
       >
         <div className="grid gap-5 md:grid-cols-2">
           {services.map((s, i) => (
@@ -130,13 +130,13 @@ export default function Home() {
 
       {/* Approach */}
       <Section
-        eyebrow="Approach"
+        eyebrow="How I work"
         title={
           <>
-            Calm engineering, <Serif>practical AI.</Serif>
+            Clean code, <Serif>real-world</Serif> systems.
           </>
         }
-        intro="You get senior engineering judgment and fast, AI-assisted delivery without agency layers or unnecessary complexity."
+        intro="I care about software that feels good to use, stays fast in production, and is straightforward for the next developer to maintain."
       >
         <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
           {principles.map((p, i) => (
@@ -151,13 +151,13 @@ export default function Home() {
 
       {/* Interactive AI */}
       <Section
-        eyebrow="Ask anything"
+        eyebrow="Ask about my work"
         title={
           <>
-            Curious how we could <Serif>work together?</Serif>
+            Want the quick <Serif>summary?</Serif>
           </>
         }
-        intro="Ask my AI assistant about past projects, pricing, or whether AI makes sense for what you're building."
+        intro="Ask my site assistant about my tech stack, past projects, or availability."
       >
         <AskPrompt />
       </Section>
@@ -165,10 +165,10 @@ export default function Home() {
       {/* Writing */}
       {posts.length > 0 && (
         <Section
-          eyebrow="Insights"
+          eyebrow="Writing"
           title={
             <>
-              Notes on building <Serif>with AI.</Serif>
+              Notes on <Serif>building software.</Serif>
             </>
           }
         >

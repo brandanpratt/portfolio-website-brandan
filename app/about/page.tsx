@@ -10,7 +10,7 @@ import { Reveal } from "../components/ui/Reveal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Brandan Pratt is a Nassau-based software engineer and AI consultant with 5+ years building government and private-sector systems, now helping businesses worldwide put AI to work.",
+    "Brandan Pratt is a Nassau-based full-stack software developer with 5+ years building government, insurance, and SaaS systems.",
   alternates: { canonical: "/about" },
 };
 
@@ -21,28 +21,29 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About"
-        title={<>From Nassau, <Serif>for everywhere.</Serif></>}
-        intro={`I'm ${site.name}: a software engineer who spent ${site.yearsExperience}+ years building systems governments and businesses depend on, and now helps companies put AI to work.`}
+        title={<>Software developer, <Serif>Nassau to anywhere.</Serif></>}
+        intro={`I'm ${site.name}: a full-stack developer who has spent ${site.yearsExperience}+ years building web applications, APIs, and public-sector systems people rely on every day.`}
       />
 
       <section className="container-page grid gap-12 pb-12 md:grid-cols-[2fr_1fr]">
         <Reveal className="space-y-6 text-lg leading-relaxed text-mist">
           <p>
-            My career started close to the work: building insurance systems at Bahamas First, running Linux servers and
-            shipping a HR SaaS at Plato Alpha Designs, then joining the Ministry of Economic Affairs&apos; Digital
-            Transformation Unit to build services Bahamians use every day.
+            I got my start building and maintaining insurance applications at Bahamas First, then moved to Plato Alpha
+            Designs where I worked across the full stack — shipping features on an HR SaaS platform (TriblockHR) and
+            managing Linux servers, SSL, and deployments.
           </p>
           <p>
-            Government work taught me what &ldquo;production-grade&rdquo; really means: change management, documentation,
-            security, and software that has to work for everyone, not just early adopters.
+            From there I joined the Ministry of Economic Affairs&apos; Digital Transformation Unit, where I build
+            citizen-facing portals, REST API integrations, and SQL-backed internal systems under formal change
+            management.
           </p>
           <p>
-            Then AI changed the maths. With modern models and AI-assisted engineering, one experienced builder can now
-            deliver what used to take a team. I want to put that leverage in the hands of startups and growing businesses,
-            in the Caribbean and well beyond it.
+            Working on national systems taught me what &ldquo;production-grade&rdquo; actually looks like: clean data
+            models, thorough testing, clear documentation, and software that works reliably for everyday users.
           </p>
           <p className="text-paper">
-            So I do two things: I <Serif>advise</Serif> on where AI actually pays off, and I <Serif>build</Serif> it.
+            Whether I&apos;m working with a product team or building something from scratch, I care about{" "}
+            <Serif>craft</Serif>, clarity, and shipping code that lasts.
           </p>
         </Reveal>
         <Reveal delay={0.1} className="glass h-fit rounded-3xl p-6">

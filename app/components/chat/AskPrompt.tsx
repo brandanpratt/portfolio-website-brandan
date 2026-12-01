@@ -22,7 +22,7 @@ export function AskPrompt() {
           id="ask-inline"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="e.g. We run a clinic. Could AI handle appointment questions?"
+          placeholder="e.g. What stack did Brandan use for TriblockHR?"
           className="flex-1 rounded-full border border-line bg-ink/70 px-6 py-4 text-paper placeholder:text-fog focus:border-signal/60 focus:outline-none"
         />
         <button type="submit" className="rounded-full bg-signal px-6 py-4 text-sm font-medium text-ink transition-colors hover:bg-paper">

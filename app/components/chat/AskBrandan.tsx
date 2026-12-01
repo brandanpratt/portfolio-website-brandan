@@ -9,10 +9,10 @@ export const ASK_EVENT = "ask-brandan";
 export const askBrandan = (text?: string) => window.dispatchEvent(new CustomEvent(ASK_EVENT, { detail: { text } }));
 
 export const suggestions = [
-  "What could AI automate in my business?",
-  "How much does an AI agent cost?",
+  "What tech stack does Brandan use?",
   "What has Brandan built?",
-  "Do you accept crypto?",
+  "Is Brandan available for work?",
+  "How does a project engagement work?",
 ];
 
 // Minimal, safe markdown: links, bold, inline code and bullet lists.
@@ -139,7 +139,7 @@ export function AskBrandan() {
             <div className="flex items-center gap-3 border-b border-line px-5 py-4">
               <div>
                 <p className="text-sm font-medium text-paper">Ask Brandan&apos;s AI</p>
-                <p className="text-xs text-fog">Answers about services, work &amp; pricing. Can make mistakes.</p>
+                <p className="text-xs text-fog">Answers about Brandan&apos;s work, stack &amp; availability.</p>
               </div>
             </div>
 
@@ -147,8 +147,8 @@ export function AskBrandan() {
               {messages.length === 0 && (
                 <div>
                   <p className="text-mist">
-                    Hi! I&apos;m an AI assistant trained on Brandan&apos;s work. Ask me how AI could help your business, what
-                    he&apos;s built, or what a project might cost.
+                    Hi! I&apos;m an AI assistant trained on Brandan&apos;s experience and projects. Ask me about his tech
+                    stack, what he&apos;s built, or how to work together.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {suggestions.map((s) => (

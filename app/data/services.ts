@@ -1,7 +1,7 @@
 export type Service = {
   slug: string;
   name: string;
-  kind: "advise" | "build";
+  kind: "build" | "advise";
   summary: string;
   startingAt: string;
   cadence?: string;
@@ -12,92 +12,91 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "ai-readiness-audit",
-    name: "AI Readiness Audit",
-    kind: "advise",
-    summary:
-      "A focused review of your workflows, data and tools that ends in a prioritised roadmap of where AI saves real time and money — and where it doesn't.",
-    startingAt: "$750",
-    timeline: "1–2 weeks",
-    outcomes: [
-      "Workflow and data audit with stakeholder interviews",
-      "Ranked list of automation and AI opportunities with ROI estimates",
-      "Build-vs-buy recommendations and tool shortlist",
-      "90-day implementation roadmap you can hand to any team",
-    ],
-    idealFor: "Teams who know AI matters but don't know where to start.",
-  },
-  {
-    slug: "ai-agents-automation",
-    name: "AI Agents & Automation",
-    kind: "build",
-    summary:
-      "Custom AI agents and automations wired into the tools you already use — support assistants, document processing, lead qualification, internal copilots and back-office workflows.",
-    startingAt: "$3,500",
-    timeline: "3–6 weeks",
-    outcomes: [
-      "Production agent or workflow integrated with your systems and data",
-      "Guardrails, logging and human-in-the-loop review where it matters",
-      "Usage and cost monitoring",
-      "Handover docs and team training",
-    ],
-    idealFor: "Businesses with repetitive, high-volume work that slows the team down.",
-  },
-  {
     slug: "web-app-development",
-    name: "Web & App Development",
+    name: "Full-Stack Web Apps",
     kind: "build",
     summary:
-      "Full-stack web applications, portals and SaaS products — from first prototype to a production system with auth, payments, dashboards and APIs.",
+      "End-to-end web applications, customer portals, and SaaS products — from database schema and auth to a fast, responsive UI.",
     startingAt: "$2,500",
     timeline: "2–8 weeks",
     outcomes: [
-      "Modern, fast, SEO-ready web app (Next.js, React, Laravel)",
-      "Database design, REST APIs and third-party integrations",
-      "Deployment, monitoring and CI/CD",
-      "AI features built in where they add value",
+      "Production web app built with Next.js, React, TypeScript, or Laravel",
+      "Clean database design, authentication, and role-based permissions",
+      "Payments, dashboards, and third-party API integrations",
+      "Deployment, monitoring, and CI/CD setup",
     ],
-    idealFor: "Founders and organisations that need a reliable product shipped fast.",
+    idealFor: "Founders and teams who need a dependable product shipped cleanly.",
   },
   {
-    slug: "fractional-cto",
-    name: "Advisory / Fractional CTO",
+    slug: "apis-backend-systems",
+    name: "APIs & Backend Systems",
+    kind: "build",
+    summary:
+      "REST APIs, internal tools, and data pipelines that connect your existing software, clean up manual workflows, and hold up under real load.",
+    startingAt: "$2,000",
+    timeline: "2–5 weeks",
+    outcomes: [
+      "Well-structured REST APIs with validation, logging, and clear docs",
+      "SQL query optimisation and reliable data migrations",
+      "Automated background jobs, webhooks, and third-party syncs",
+      "Linux / AWS hosting, SSL, and deployment automation",
+    ],
+    idealFor: "Teams outgrowing spreadsheets or stitching together disconnected tools.",
+  },
+  {
+    slug: "ai-product-features",
+    name: "Practical AI Features",
+    kind: "build",
+    summary:
+      "Thoughtful AI capabilities wired directly into your product — semantic search, document parsing, and assistive workflows with proper guardrails.",
+    startingAt: "$2,500",
+    timeline: "2–6 weeks",
+    outcomes: [
+      "LLM and tool-calling features integrated into your existing app",
+      "Structured outputs, validation, and human-in-the-loop controls",
+      "Latency, rate-limit, and cost monitoring",
+      "Clear documentation so your team can maintain it",
+    ],
+    idealFor: "Products where AI solves a real user problem without adding fluff.",
+  },
+  {
+    slug: "architecture-code-review",
+    name: "Architecture & Code Review",
     kind: "advise",
     summary:
-      "Ongoing senior technical leadership without a full-time hire: architecture decisions, vendor and hiring guidance, AI strategy and hands-on reviews.",
-    startingAt: "$1,500",
-    cadence: "/mo",
-    timeline: "Monthly retainer",
+      "A senior developer's eyes on your codebase: untangling bottlenecks, planning a migration, or helping your team ship faster with confidence.",
+    startingAt: "$750",
+    timeline: "1–2 weeks",
     outcomes: [
-      "Regular strategy calls and async access",
-      "Architecture, security and code reviews",
-      "AI adoption strategy and vendor evaluation",
-      "Hiring support and team mentoring",
+      "Full walkthrough of your architecture, queries, and deployment setup",
+      "Prioritised list of performance, security, and maintainability fixes",
+      "Clear technical roadmap your team can execute right away",
+      "Optional ongoing pairing or monthly advisory",
     ],
-    idealFor: "Startups and SMBs without in-house technical leadership.",
+    idealFor: "Teams with a growing codebase that needs structure or a second opinion.",
   },
 ];
 
 export const engagementProcess = [
   {
     step: "01",
-    title: "Advise",
-    body: "We map your workflows, data and goals, and find the highest-leverage places for AI and software. You leave with a clear plan whether or not we keep working together.",
+    title: "Scope",
+    body: "We walk through what you're trying to build, the users it serves, and the constraints. You get a clear plan and fixed quote before any code is written.",
   },
   {
     step: "02",
     title: "Prototype",
-    body: "A working slice in days, not months. AI-accelerated development means you see and test real software early, and we adjust before committing budget.",
+    body: "I put a working slice in your hands early so you can click through real software and refine the flow before we lock everything in.",
   },
   {
     step: "03",
     title: "Build",
-    body: "Production-grade engineering: secure, tested, documented and integrated with your systems — the same standards I apply to government digital services.",
+    body: "Clean, tested, maintainable code across frontend, backend, and database — built with the same rigour I apply to national government systems.",
   },
   {
     step: "04",
-    title: "Scale",
-    body: "Monitoring, iteration and training so your team owns the result. Optional ongoing advisory as you grow.",
+    title: "Ship & Support",
+    body: "Smooth deployment, documentation, and handover so your team owns the codebase — with ongoing support if you want it.",
   },
 ] as const;
 
@@ -110,26 +109,26 @@ export const payments = {
 export const faqs = [
   {
     q: "Do you work with clients outside The Bahamas?",
-    a: "Yes. I work remotely with clients across the Caribbean, the US, Canada, the UK and beyond. Nassau is on US Eastern time, which makes collaboration with North America easy.",
+    a: "Yes. I work remotely with teams across the Caribbean, the US, Canada, the UK, and beyond. Nassau is on US Eastern time, which makes day-to-day collaboration easy.",
   },
   {
     q: "What does \"starting at\" mean?",
-    a: "It's the price for a typical, well-scoped engagement. After a free discovery call I send a fixed quote, so there are no surprise invoices.",
+    a: "It's the baseline for a typical, well-scoped project. After an intro call, I send a fixed quote with clear deliverables so there are no surprise invoices.",
+  },
+  {
+    q: "What tech stack do you usually build with?",
+    a: "Mostly TypeScript, React, Next.js, Node.js, Laravel/PHP, and PostgreSQL or MySQL — hosted on Vercel, AWS, or Linux servers depending on what fits your team best.",
   },
   {
     q: "How do you accept payment?",
     a: `Bank transfer or card in USD or BSD, and crypto (${payments.crypto.join(", ")}). ${payments.terms}`,
   },
   {
-    q: "Do I need to have my data \"ready\" for AI?",
-    a: "No. The audit exists precisely to figure out what's usable today and what needs work first. Many quick wins need very little data preparation.",
-  },
-  {
     q: "Who owns the code and IP?",
-    a: "You do. Once the project is paid in full, all code, prompts and assets are yours.",
+    a: "You do. Once the project is paid in full, all source code, repositories, and assets belong to you.",
   },
   {
-    q: "Can you work with my existing team or vendor?",
-    a: "Absolutely. I often act as the technical lead alongside in-house staff or other agencies.",
+    q: "Can you join an existing engineering team?",
+    a: "Yes — I'm comfortable jumping into existing repos, opening PRs, reviewing code, and collaborating with in-house developers or designers.",
   },
 ] as const;

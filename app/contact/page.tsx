@@ -8,9 +8,9 @@ import { PageHeader, Serif } from "../components/ui/Section";
 import { Reveal } from "../components/ui/Reveal";
 
 export const metadata: Metadata = {
-  title: "Book a Call",
+  title: "Contact",
   description:
-    "Book a free 30-minute discovery call with Brandan Pratt, or send a project inquiry. AI consulting, agents, automation and web development for clients worldwide.",
+    "Get in touch with Brandan Pratt — full-stack software developer based in Nassau, The Bahamas. Book an intro call or send a message.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,8 +19,8 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title={<>Let&apos;s talk about <Serif>your</Serif> project</>}
-        intro="Book a free 30-minute discovery call, or tell me about your project and I'll reply within one business day."
+        title={<>Let&apos;s talk about <Serif>what you&apos;re building.</Serif></>}
+        intro="Book a quick intro call or send a message below — I'll get back to you within one business day."
       />
 
       <section id="book" className="container-page scroll-mt-28">

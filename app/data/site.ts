@@ -5,13 +5,13 @@ export const SITE_URL = (
 export const site = {
   name: "Brandan Pratt",
   shortName: "Brandan",
-  title: "AI Consultant & Software Engineer",
-  tagline: "I advise on AI, then I build it.",
+  title: "Software Developer",
+  tagline: "I build fast, reliable software for the web.",
   description:
-    "Brandan Pratt is a Bahamas-based AI consultant and software engineer. He helps startups and growing businesses across the Caribbean and worldwide plan, build and ship AI agents, automation and production web apps.",
+    "Brandan Pratt is a full-stack software developer based in Nassau, The Bahamas, building production web applications, APIs, and digital systems for teams in the Caribbean and remotely worldwide.",
   location: "Nassau, The Bahamas",
   timezone: "America/Nassau",
-  availability: "Taking on new clients — remote worldwide",
+  availability: "Open to new roles & select projects",
   yearsExperience: 5,
   email: "brandan.pratt1@gmail.com",
   resume: "/brandan-pratt-resume.pdf",
@@ -28,8 +28,8 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/blog", label: "Insights" },
+  { href: "/blog", label: "Writing" },
 ] as const;
