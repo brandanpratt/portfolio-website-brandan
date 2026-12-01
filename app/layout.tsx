@@ -85,10 +85,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <JsonLd data={siteGraph} />
-        <SmoothScroll />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <SmoothScroll>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </SmoothScroll>
         <AskBrandan />
         <Analytics />
         <SpeedInsights />
