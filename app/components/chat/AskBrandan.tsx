@@ -111,7 +111,7 @@ export function AskBrandan() {
         }}
         aria-expanded={open}
         aria-controls="ask-brandan"
-        className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-signal/35 bg-surface/90 py-2 pl-2 pr-5 text-sm text-paper shadow-[0_12px_36px_-10px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all hover:border-signal md:bottom-8 md:right-8"
+        className="fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-signal/35 bg-surface/90 p-2 text-sm sm:pr-5 text-paper shadow-[0_12px_36px_-10px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all hover:border-signal md:bottom-8 md:right-8"
       >
         <span className="grid h-9 w-9 place-items-center rounded-full bg-signal text-ink">
           {open ? (
@@ -120,7 +120,7 @@ export function AskBrandan() {
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="2.2" /><circle cx="5" cy="6" r="1.6" /><circle cx="19" cy="6" r="1.6" /><circle cx="5" cy="18" r="1.6" /><circle cx="19" cy="18" r="1.6" /><path d="M6.3 7l4.2 3.6M17.7 7l-4.2 3.6M6.3 17l4.2-3.6M17.7 17l-4.2-3.6" /></svg>
           )}
         </span>
-        {open ? "Close" : "Ask Brandan's AI"}
+        <span className="sr-only sm:not-sr-only">{open ? "Close" : "Ask Brandan's AI"}</span>
       </button>
 
       <AnimatePresence>

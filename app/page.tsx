@@ -46,7 +46,7 @@ export default function Home() {
           </div>
           <div className="animate-rise [animation-delay:100ms]">
             <h1 className="max-w-5xl text-[clamp(2.5rem,7.2vw,6.5rem)] font-medium leading-[0.98] tracking-[-0.03em] text-paper">
-              Hi, I&apos;m Brandan. <br className="hidden sm:block" />
+              <span className="block">Hi, I&apos;m Brandan.</span>
               I build <Serif>reliable</Serif> software for the web.
             </h1>
           </div>

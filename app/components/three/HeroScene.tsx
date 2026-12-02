@@ -38,7 +38,7 @@ export function HeroScene() {
         </div>
       )}
       {/* Readability scrim behind the headline. */}
-      <div className="absolute inset-0 bg-ink/55 lg:bg-transparent lg:bg-[linear-gradient(90deg,var(--color-ink)_0%,color-mix(in_oklab,var(--color-ink)_75%,transparent)_30%,transparent_60%)]" />
+      <div className="absolute inset-0 bg-ink/55 lg:bg-transparent lg:bg-[linear-gradient(90deg,var(--color-ink)_0%,color-mix(in_oklab,var(--color-ink)_80%,transparent)_50%,transparent_88%)]" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-ink" />
     </div>
   );

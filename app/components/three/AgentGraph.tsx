@@ -143,7 +143,7 @@ function Network({ count, packetCount }: { count: number; packetCount: number })
     g.rotation.y += dt * 0.05;
     g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, p.y * 0.25, 0.04);
     // On wide screens the network sits to the right of the headline.
-    const baseX = state.size.width >= 1024 ? 1.9 : 0;
+    const baseX = state.size.width >= 1024 ? 3.1 : 0;
     g.position.x = THREE.MathUtils.lerp(g.position.x, baseX + p.x * 0.35, 0.04);
 
     // Scroll: dive into the network as the hero scrolls away.
