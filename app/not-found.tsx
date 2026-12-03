@@ -1,17 +1,16 @@
-import { Arrow, ButtonLink } from "./components/ui/Button";
+import Link from "next/link";
+import { ArrowLeft } from "./components/ui/Icons";
 
 export default function NotFound() {
   return (
-    <section className="container-page flex min-h-[80vh] flex-col items-start justify-center pt-32">
-      <p className="eyebrow mb-5">404</p>
-      <h1 className="text-5xl font-medium tracking-tight text-fg md:text-7xl">
-        This node is disconnected.
-      </h1>
-      <p className="mt-6 max-w-lg text-lg text-fg-subtle">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
-      <div className="mt-10 flex gap-3">
-        <ButtonLink href="/">Back home <Arrow /></ButtonLink>
-        <ButtonLink href="/contact" variant="ghost">Book a call</ButtonLink>
-      </div>
-    </section>
+    <main id="content" className="mx-auto flex min-h-screen max-w-screen-md flex-col justify-center px-6 md:px-12">
+      <p className="font-mono text-sm text-accent">404</p>
+      <h1 className="mt-4 text-4xl font-bold tracking-tight text-fg sm:text-5xl">Page not found.</h1>
+      <p className="mt-4 max-w-md">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
+      <Link href="/" className="group/link mt-10 inline-flex items-center font-semibold text-accent hover:text-accent-strong">
+        <ArrowLeft className="mr-1 transition-transform group-hover/link:-translate-x-2 motion-reduce:transition-none" />
+        Back home
+      </Link>
+    </main>
   );
 }

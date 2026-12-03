@@ -9,8 +9,8 @@ const budgets = ["Under $2,500", "$2,500 – $5,000", "$5,000 – $15,000", "$15
 const timelines = ["ASAP", "Within 1 month", "1–3 months", "Just exploring"];
 
 const field =
-  "w-full rounded-md border border-rule bg-surface px-4 py-3.5 text-fg placeholder:text-fg-subtle transition-colors focus:border-accent/60 focus:outline-none";
-const label = "mb-2 block eyebrow";
+  "w-full rounded-md border border-rule bg-canvas px-4 py-3.5 text-fg placeholder:text-fg-subtle transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
+const label = "mb-2 block text-xs font-semibold uppercase tracking-wide text-fg-subtle";
 
 export function InquiryForm() {
   const params = useSearchParams();
@@ -41,7 +41,7 @@ export function InquiryForm() {
   if (state === "sent") {
     return (
       <div className="panel rounded-md p-8 text-center md:p-12" role="status">
-        <p className="eyebrow mb-4">Message received</p>
+        <p className="mb-4 font-mono text-sm text-accent">Message received</p>
         <h3 className="text-3xl font-medium text-fg">Thanks, I&apos;ll be in touch within one business day.</h3>
         <p className="mt-4 text-fg-subtle">In the meantime, feel free to ask my AI assistant anything.</p>
       </div>
@@ -96,7 +96,7 @@ export function InquiryForm() {
         <p className="text-sm text-fg-subtle" aria-live="polite">
           {state === "error" ? <span className="text-red-300">{error}</span> : "I reply within one business day."}
         </p>
-        <button type="submit" disabled={state === "sending"} className="rounded-md bg-accent px-7 py-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-fg disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="cursor-pointer rounded-md border border-accent px-7 py-3.5 text-sm font-medium text-accent transition-colors hover:bg-accent/10 disabled:opacity-60">
           {state === "sending" ? "Sending…" : "Send inquiry"}
         </button>
       </div>

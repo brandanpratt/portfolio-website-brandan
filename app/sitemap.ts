@@ -5,7 +5,7 @@ import { getAllPosts } from "./lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ["", "/services", "/work", "/about", "/blog", "/contact"].map((path) => ({
+  const pages = ["", "/work", "/blog", "/contact"].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

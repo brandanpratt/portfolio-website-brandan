@@ -15,7 +15,7 @@ export function servicesForAgent() {
     summary: s.summary,
     includes: s.outcomes,
     idealFor: s.idealFor,
-    url: `${SITE_URL}/services#${s.slug}`,
+    url: `${SITE_URL}/contact?service=${s.slug}`,
   }));
 }
 

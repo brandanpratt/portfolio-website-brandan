@@ -1,174 +1,189 @@
-import Link from "next/link";
+import Image from "next/image";
+import type { ReactNode } from "react";
 import { site } from "./data/site";
-import { services } from "./data/services";
-import { featuredProjects, projects } from "./data/projects";
-import { governmentProjectCount } from "./data/experience";
+import { featuredProjects, type Project } from "./data/projects";
+import { education, experience, governmentProjectCount, governmentWork } from "./data/experience";
 import { getAllPosts } from "./lib/blog";
-import { CtaBand, PostCard, ProjectCard, ServiceCard, StackList } from "./components/cards";
-import { Arrow, ButtonLink } from "./components/ui/Button";
-import { Reveal } from "./components/ui/Reveal";
-import { Section } from "./components/ui/Section";
-import { AskPrompt } from "./components/chat/AskPrompt";
+import { Intro } from "./components/home/Intro";
+import { Card, CardList, MoreLink } from "./components/home/Card";
 
-const principles = [
-  {
-    k: "Full-stack",
-    title: "End-to-end ownership",
-    body: "From SQL schemas and REST APIs to responsive interfaces and Linux deployments, I like to understand and own the whole system.",
-  },
-  {
-    k: "Production-tested",
-    title: "Built to hold up",
-    body: "Five years across insurance, SaaS and national government portals taught me to care about clarity, security and code the next developer can read.",
-  },
-  {
-    k: "Collaborative",
-    title: "Direct communication",
-    body: "Honest tradeoffs, realistic timelines and US Eastern time overlap, whether I'm joining your engineering team or shipping a project solo.",
-  },
-];
+const sections = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "writing", label: "Writing" },
+] as const;
 
-const facts = [
-  { value: `${site.yearsExperience}+`, label: "years shipping production software" },
-  { value: String(governmentProjectCount), label: "systems built for national government" },
-  { value: String(projects.length), label: "case studies on this site" },
-];
-
-function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
+function HomeSection({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
-    <Link href={href} className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-fg hover:text-accent">
-      {children} <Arrow className="transition-transform group-hover:translate-x-1" />
-    </Link>
+    <section id={id} aria-label={label} className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+      {/* Sticky heading on small screens; visually hidden on large screens where the side nav labels sections. */}
+      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-canvas/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+        <h2 className="eyebrow">{label}</h2>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function A({ href, children }: { href: string; children: ReactNode }) {
+  const external = /^https?:/.test(href);
+  return (
+    <a href={href} className="link-accent" {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
+      {children}
+    </a>
+  );
+}
+
+function Thumb({ project }: { project: Project }) {
+  const frame =
+    "rounded border-2 border-fg/10 transition group-hover:border-fg/30 motion-reduce:transition-none sm:order-1 sm:col-span-2";
+  if (project.images[0]) {
+    return (
+      <Image
+        src={project.images[0]}
+        alt=""
+        width={200}
+        height={112}
+        loading="lazy"
+        className={`aspect-video w-full max-w-[200px] object-cover object-left-top ${frame}`}
+      />
+    );
+  }
+  return (
+    <div aria-hidden className={`flex aspect-video w-full max-w-[200px] items-end bg-canvas-2 p-3 ${frame}`}>
+      <span className="text-[0.65rem] font-semibold uppercase tracking-wider text-fg-subtle">{project.category}</span>
+    </div>
   );
 }
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);
-  const [lead, ...rest] = featuredProjects;
+  const [current, ...past] = experience;
 
   return (
-    <>
-      {/* Hero */}
-      <section className="container-page pt-32 pb-16 md:pt-44 md:pb-24">
-        <p className="eyebrow">
-          Software developer · {site.location}
-        </p>
-        <h1 className="mt-6 max-w-[16ch] text-[clamp(2.75rem,7vw,6rem)] font-medium leading-[1.02] tracking-[-0.035em]">
-          Brandan Pratt builds reliable software for the web.
-        </h1>
+    <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
+      <div className="lg:flex lg:justify-between lg:gap-4">
+        <Intro sections={sections} />
 
-        <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7 md:col-start-4">
-            <p className="max-w-2xl text-lg leading-relaxed text-fg-muted md:text-xl">
-              I&apos;m a full-stack developer building web applications, REST APIs and national digital services for
-              teams in The Bahamas and abroad.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ButtonLink href="/work">
-                See my work <Arrow />
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="ghost">
-                Get in touch
-              </ButtonLink>
-            </div>
-            <p className="mt-6 text-sm text-fg-subtle">{site.availability}.</p>
-          </div>
-        </div>
-
-        <dl className="mt-16 grid gap-6 sm:grid-cols-3 md:mt-24 md:gap-8">
-          {facts.map((f) => (
-            <div key={f.label} className="flex flex-col-reverse gap-2 border-t border-fg pt-4">
-              <dt className="text-sm text-fg-subtle">{f.label}</dt>
-              <dd className="font-display text-4xl font-medium tracking-tight text-fg md:text-5xl">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* Selected work */}
-      <Section
-        id="work"
-        eyebrow="Selected work"
-        title="Things I've built"
-        intro="Recent web applications, internal platforms and data systems."
-      >
-        <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-          {lead && (
-            <div className="md:col-span-2">
-              <ProjectCard project={lead} index={0} large />
-            </div>
-          )}
-          {rest.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i + 1} />
-          ))}
-        </div>
-        <div className="mt-12">
-          <MoreLink href="/work">All projects</MoreLink>
-        </div>
-      </Section>
-
-      {/* Services */}
-      <Section
-        id="services"
-        eyebrow="Services"
-        title="How I can help"
-        intro="A web app built from scratch, an API integration, or an experienced developer to help with an existing codebase."
-      >
-        <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
-          {services.map((s, i) => (
-            <ServiceCard key={s.slug} service={s} index={i} />
-          ))}
-        </div>
-      </Section>
-
-      {/* Approach */}
-      <Section
-        eyebrow="How I work"
-        title="Clean code for real-world systems"
-        intro="I care about software that is easy to use, stays fast in production, and is straightforward for the next developer to maintain."
-      >
-        <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {principles.map((p, i) => (
-            <Reveal key={p.k} delay={i * 0.06} className="border-t border-rule pt-5">
-              <p className="eyebrow">
-                {String(i + 1).padStart(2, "0")} · {p.k}
+        <main id="content" className="pt-24 lg:w-[52%] lg:py-24">
+          <HomeSection id="about" label="About">
+            <div className="space-y-4">
+              <p>
+                I&apos;m a full-stack developer who likes owning the whole system, from SQL schemas and REST APIs to the
+                interface people actually click. For the past {site.yearsExperience}+ years I&apos;ve built software that
+                has to hold up in production: insurance platforms, an HR SaaS product, and national digital services for{" "}
+                <span className="font-medium text-fg">The Bahamas</span>.
               </p>
-              <h3 className="mt-5 text-2xl font-medium tracking-tight">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-fg-muted">{p.body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+              <p>
+                Right now I&apos;m a developer in the <span className="font-medium text-fg">Ministry of Economic Affairs&apos; Digital Transformation Unit</span>,
+                where I build citizen-facing portals, API integrations and SQL-backed internal tools under formal change
+                management. Before that I shipped features on <A href="/work/triblockhr">TriblockHR</A> at Plato Alpha
+                Designs and looked after its Linux servers, and started out maintaining insurance systems at Bahamas First.
+              </p>
+              <p>
+                Outside the day job I build data projects like a{" "}
+                <A href="/work/bahamas-election-analytics">live election analytics dashboard</A>, and write about{" "}
+                <A href="/blog">shipping software with AI</A> without the hype. I studied network engineering at{" "}
+                {education.school.replace(" & ", " and ")}.
+              </p>
+              <p>
+                {site.availability}. I work US Eastern hours from {site.location}. The best way to reach me is{" "}
+                <A href={`mailto:${site.email}`}>email</A>, or <A href="/contact">book a short call</A>.
+              </p>
+            </div>
+          </HomeSection>
 
-      {/* Stack */}
-      <Section eyebrow="Stack" title="Tools I use day to day">
-        <StackList />
-      </Section>
+          <HomeSection id="experience" label="Experience">
+            <CardList>
+              <Card
+                aside={`${current.start} — ${current.end}`}
+                title={`${current.title} · ${current.org}`}
+                subtitle={current.unit}
+              >
+                <p>
+                  {current.highlights[0]} Contributed to {governmentProjectCount} national systems spanning{" "}
+                  {governmentWork.map((g) => g.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {current.highlights.slice(1).map((h) => (
+                    <li key={h} className="flex gap-2">
+                      <span aria-hidden className="text-accent">▹</span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+              {past.map((r) => (
+                <Card key={r.org} aside={`${r.start} — ${r.end}`} title={`${r.title} · ${r.org}`} subtitle={r.unit}>
+                  <ul className="space-y-1">
+                    {r.highlights.map((h) => (
+                      <li key={h} className="flex gap-2">
+                        <span aria-hidden className="text-accent">▹</span>
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              ))}
+            </CardList>
+            <MoreLink href={site.resume} external>
+              View Full Résumé
+            </MoreLink>
+          </HomeSection>
 
-      {/* Interactive AI */}
-      <Section
-        eyebrow="Ask about my work"
-        title="Ask my AI assistant"
-        intro="It answers questions about my tech stack, past projects and availability."
-      >
-        <AskPrompt />
-      </Section>
+          <HomeSection id="projects" label="Projects">
+            <CardList>
+              {featuredProjects.map((p) => (
+                <Card
+                  key={p.slug}
+                  aside={<Thumb project={p} />}
+                  asideAfterOnMobile
+                  title={p.title}
+                  href={`/work/${p.slug}`}
+                  subtitle={
+                    <span className="text-xs">
+                      {p.client}
+                      {p.year && ` · ${p.year}`}
+                    </span>
+                  }
+                  tags={p.stack.slice(0, 6)}
+                >
+                  <p>{p.summary}</p>
+                </Card>
+              ))}
+            </CardList>
+            <MoreLink href="/work">View Full Project Archive</MoreLink>
+          </HomeSection>
 
-      {/* Writing */}
-      {posts.length > 0 && (
-        <Section eyebrow="Writing" title="Notes on building software">
-          <div className="border-b border-rule">
-            {posts.map((post, i) => (
-              <PostCard key={post.slug} post={post} index={i} />
-            ))}
-          </div>
-          <div className="mt-8">
-            <MoreLink href="/blog">All notes</MoreLink>
-          </div>
-        </Section>
-      )}
+          {posts.length > 0 && (
+            <HomeSection id="writing" label="Writing">
+              <CardList>
+                {posts.map((post) => (
+                  <Card
+                    key={post.slug}
+                    aside={new Date(post.date).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}
+                    title={post.title}
+                    href={`/blog/${post.slug}`}
+                    subtitle={<span className="text-xs">{post.readingTime}</span>}
+                  >
+                    <p>{post.description}</p>
+                  </Card>
+                ))}
+              </CardList>
+              <MoreLink href="/blog">View All Writing</MoreLink>
+            </HomeSection>
+          )}
 
-      <CtaBand />
-    </>
+          <footer className="max-w-md pb-16 text-sm text-fg-subtle sm:pb-0">
+            <p>
+              Designed and built by {site.name}. Made with <A href="https://nextjs.org/">Next.js</A> and{" "}
+              <A href="https://tailwindcss.com/">Tailwind CSS</A>, deployed on <A href="https://vercel.com/">Vercel</A>, set
+              in Inter. Layout inspired by <A href="https://brittanychiang.com/">Brittany Chiang</A>.
+            </p>
+          </footer>
+        </main>
+      </div>
+    </div>
   );
 }

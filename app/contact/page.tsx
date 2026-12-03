@@ -4,8 +4,7 @@ import { site } from "../data/site";
 import { payments } from "../data/services";
 import { InquiryForm } from "../components/contact/InquiryForm";
 import { CalEmbed } from "../components/contact/CalEmbed";
-import { PageHeader } from "../components/ui/Section";
-import { Reveal } from "../components/ui/Reveal";
+import { SubpageShell } from "../components/layout/SubpageShell";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,39 +15,43 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Contact"
-        title={<>Let&apos;s talk about what you&apos;re building.</>}
-        intro="Book a quick intro call or send a message below — I'll get back to you within one business day."
-      />
-
-      <section id="book" className="container-page scroll-mt-28">
-        <Reveal>
-          <CalEmbed />
-        </Reveal>
+    <SubpageShell
+      title="Get in touch"
+      intro="Hiring, collaborating, or have a project in mind? Book a quick call or send a message, and I'll get back to you within one business day."
+    >
+      <section id="book" className="scroll-mt-12">
+        <h2 className="eyebrow mb-5">Book a call</h2>
+        <CalEmbed />
       </section>
 
-      <section className="container-page mt-20 grid gap-12 md:grid-cols-[1fr_2fr]">
-        <Reveal>
-          <p className="eyebrow mb-4">Or send an inquiry</p>
-          <h2 className="text-3xl font-medium text-fg">Prefer to write it down?</h2>
-          <ul className="mt-8 space-y-5 text-fg-subtle">
-            <li><span className="block eyebrow">Email</span><a href={`mailto:${site.email}`} className="text-fg hover:text-accent">{site.email}</a></li>
-            <li><span className="block eyebrow">Based in</span><span className="text-fg">{site.location} · US Eastern</span></li>
-            <li><span className="block eyebrow">Payment</span><span className="text-fg">{payments.summary}</span></li>
-            <li className="flex gap-4 pt-2">
-              <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">LinkedIn</a>
-              <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">GitHub</a>
+      <section className="mt-20 grid gap-12 md:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 className="eyebrow mb-4">Or write to me</h2>
+          <ul className="space-y-5">
+            <li>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-fg-subtle">Email</span>
+              <a href={`mailto:${site.email}`} className="link-accent">{site.email}</a>
+            </li>
+            <li>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-fg-subtle">Based in</span>
+              <span className="text-fg">{site.location} · US Eastern</span>
+            </li>
+            <li>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-fg-subtle">Payment</span>
+              <span className="text-fg">{payments.summary}</span>
+            </li>
+            <li className="flex gap-5 pt-2">
+              <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="link-accent">LinkedIn</a>
+              <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="link-accent">GitHub</a>
             </li>
           </ul>
-        </Reveal>
-        <Reveal delay={0.1} className="relative">
+        </div>
+        <div className="relative">
           <Suspense fallback={null}>
             <InquiryForm />
           </Suspense>
-        </Reveal>
+        </div>
       </section>
-    </>
+    </SubpageShell>
   );
 }
