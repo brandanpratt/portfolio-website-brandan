@@ -2,7 +2,7 @@ import { SITE_URL, site } from "@/app/data/site";
 import { faqs, engagementProcess, payments, services } from "@/app/data/services";
 import { projects } from "@/app/data/projects";
 import { education, experience, governmentProjectCount, governmentWork } from "@/app/data/experience";
-import { techStack } from "@/app/data/techStack";
+import { toolkit } from "@/app/data/techStack";
 
 export const bookingUrls = { discovery: site.booking.discovery, intro: site.booking.intro };
 
@@ -40,12 +40,12 @@ export function systemPrompt() {
 ## Who Brandan is
 ${site.description}
 - Location: ${site.location} (US Eastern time). Open to full-time software engineering roles and select freelance/contract projects worldwide.
-- Positioning: Full-stack Software Developer with over ${site.yearsExperience} years of production experience across government, insurance, and SaaS.
+- Positioning: Software developer with over ${site.yearsExperience} years building enterprise web applications, REST API integrations and database-driven systems across government, insurance and SaaS, plus production support. Growing interest in data engineering.
 - Experience:
-${experience.map((r) => `  - ${r.title}, ${r.org}${r.unit ? ` (${r.unit})` : ""}, ${r.start}–${r.end}: ${r.highlights.join(" ")}`).join("\n")}
+${experience.map((r) => `  - ${r.title}${r.type ? ` (${r.type})` : ""}, ${r.org}${r.unit ? ` (${r.unit})` : ""}, ${r.start}–${r.end}${r.earlier ? `; earlier ${r.earlier.title}, ${r.earlier.start}–${r.earlier.end}` : ""}: ${[r.summary, ...r.highlights].filter(Boolean).join(" ")}${r.stack ? ` Tools: ${r.stack.join(", ")}.` : ""}`).join("\n")}
 - Government work: contributed to ${governmentProjectCount} national government digital projects in The Bahamas, covering: ${governmentWork.map((w) => w.title.toLowerCase()).join(", ")}. Do NOT name or guess specific government projects, ministries served or agencies; if asked, say the details are confidential and describe the work in general terms.
-- Education: ${education.detail}, ${education.school}. Certifications: ${education.certifications.join(", ")}.
-- Tech stack: ${techStack.map((t) => t.name).join(", ")}, plus Laravel, REST APIs, MySQL/MariaDB, PostgreSQL, AWS (EC2, CodeDeploy), Linux, and Docker.
+- Education: ${education.detail}, ${education.school}. Coursework: ${education.coursework.join(", ")}. Certifications: ${education.certifications.join(", ")}.
+- Toolkit: ${toolkit.map((g) => `${g.label}: ${g.items.join(", ")}`).join("; ")}.
 
 ## How he works
 ${engagementProcess.map((p) => `${p.step}. ${p.title}: ${p.body}`).join("\n")}
