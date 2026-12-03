@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "../lib/blog";
 import { CtaBand, PostCard } from "../components/cards";
-import { PageHeader, Serif } from "../components/ui/Section";
+import { PageHeader } from "../components/ui/Section";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -16,11 +16,11 @@ export default function BlogIndex() {
     <>
       <PageHeader
         eyebrow="Writing"
-        title={<>Notes on <Serif>building software.</Serif></>}
+        title={<>Notes on building software.</>}
         intro="Practical notes on web engineering, shipping faster, and using AI tools without the hype."
       />
       <section className="container-page">
-        <div className="border-b border-line">
+        <div className="border-b border-rule">
           {posts.map((p, i) => <PostCard key={p.slug} post={p} index={i} />)}
         </div>
       </section>

@@ -12,7 +12,7 @@ const options = [
 function embedUrl(url: string) {
   const u = new URL(url);
   u.searchParams.set("embed", "true");
-  u.searchParams.set("theme", "dark");
+  u.searchParams.set("theme", "light");
   u.searchParams.set("layout", "month_view");
   return u.toString();
 }
@@ -34,16 +34,16 @@ export function CalEmbed() {
               setActive(o.key);
               track("booking_option", { option: o.key });
             }}
-            className={`rounded-2xl border px-5 py-3 text-left transition-colors ${
-              active === o.key ? "border-signal/60 bg-signal/10" : "border-line hover:border-signal/40"
+            className={`rounded-md border px-5 py-3 text-left transition-colors ${
+              active === o.key ? "border-accent/60 bg-accent/10" : "border-rule hover:border-accent/40"
             }`}
           >
-            <span className={`block text-sm font-medium ${active === o.key ? "text-signal" : "text-paper"}`}>{o.label}</span>
-            <span className="text-xs text-fog">{o.note}</span>
+            <span className={`block text-sm font-medium ${active === o.key ? "text-accent" : "text-fg"}`}>{o.label}</span>
+            <span className="text-xs text-fg-subtle">{o.note}</span>
           </button>
         ))}
       </div>
-      <div className="overflow-hidden rounded-3xl border border-line bg-surface">
+      <div className="overflow-hidden rounded-md border border-rule bg-surface">
         <iframe
           key={current.key}
           src={embedUrl(current.url)}
@@ -52,9 +52,9 @@ export function CalEmbed() {
           loading="lazy"
         />
       </div>
-      <p className="mt-3 text-sm text-fog">
+      <p className="mt-3 text-sm text-fg-subtle">
         Calendar not loading?{" "}
-        <a href={current.url} target="_blank" rel="noopener noreferrer" className="text-signal underline">
+        <a href={current.url} target="_blank" rel="noopener noreferrer" className="text-accent underline">
           Open it on Cal.com
         </a>
         .

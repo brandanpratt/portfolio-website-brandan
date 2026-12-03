@@ -54,17 +54,17 @@ export default async function PostPage({ params }: Props) {
       />
       <article className="container-page pt-36 md:pt-44">
         <header className="mx-auto max-w-3xl">
-          <Link href="/blog" className="font-mono text-xs text-fog hover:text-signal">← All insights</Link>
+          <Link href="/blog" className="text-xs text-fg-subtle hover:text-accent">← All insights</Link>
           <div className="mt-8 flex flex-wrap gap-2">
-            {post.tags.map((t) => <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-signal">{t}</span>)}
+            {post.tags.map((t) => <span key={t} className="rounded-sm border border-rule px-3 py-1 eyebrow">{t}</span>)}
           </div>
-          <h1 className="mt-6 text-4xl font-medium leading-tight tracking-tight text-paper md:text-6xl">{post.title}</h1>
-          <p className="mt-6 text-xl text-fog">{post.description}</p>
-          <p className="mt-8 border-b border-line pb-8 font-mono text-xs text-fog">
+          <h1 className="mt-6 text-4xl font-medium leading-tight tracking-tight text-fg md:text-6xl">{post.title}</h1>
+          <p className="mt-6 text-xl text-fg-subtle">{post.description}</p>
+          <p className="mt-8 border-b border-rule pb-8 text-xs text-fg-subtle">
             {site.name} · {formatDate(post.date)} · {post.readingTime}
           </p>
         </header>
-        <div className="prose prose-invert prose-lg mx-auto mt-12 max-w-3xl prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-paper prose-p:text-mist prose-a:text-signal prose-strong:text-paper prose-li:text-mist prose-li:marker:text-signal">
+        <div className="prose prose-lg prose-zinc mx-auto mt-12 max-w-3xl prose-headings:font-display prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-fg prose-p:text-fg-muted prose-a:text-accent prose-strong:text-fg prose-li:text-fg-muted prose-li:marker:text-fg-subtle prose-code:font-mono">
           <MDXRemote source={post.content} components={components} />
         </div>
       </article>

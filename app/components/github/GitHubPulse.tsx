@@ -3,12 +3,12 @@ import { getGitHubActivity, timeAgo } from "@/app/lib/github";
 import { Reveal } from "../ui/Reveal";
 
 function level(count: number, max: number) {
-  if (count === 0) return "bg-line/60";
+  if (count === 0) return "bg-rule/60";
   const r = count / Math.max(max, 1);
-  if (r < 0.25) return "bg-signal/25";
-  if (r < 0.5) return "bg-signal/45";
-  if (r < 0.75) return "bg-signal/70";
-  return "bg-signal shadow-[0_0_8px_var(--color-signal)]";
+  if (r < 0.25) return "bg-accent/25";
+  if (r < 0.5) return "bg-accent/45";
+  if (r < 0.75) return "bg-accent/70";
+  return "bg-accent shadow-[0_0_8px_var(--color-accent)]";
 }
 
 export async function GitHubPulse() {
@@ -24,10 +24,10 @@ export async function GitHubPulse() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-      <Reveal className="glass rounded-3xl p-6 md:p-8">
+      <Reveal className="panel rounded-md p-6 md:p-8">
         <div className="mb-8 flex items-center justify-between">
-          <p className="font-mono text-xs uppercase tracking-widest text-fog">GitHub activity</p>
-          <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-signal hover:underline">
+          <p className="eyebrow">GitHub activity</p>
+          <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="eyebrow hover:underline">
             @{site.githubUser} ↗
           </a>
         </div>
@@ -35,8 +35,8 @@ export async function GitHubPulse() {
         <dl className="grid grid-cols-3 gap-4">
           {stats.map((s) => (
             <div key={s.label}>
-              <dd className="text-2xl font-medium text-paper md:text-3xl">{s.value}</dd>
-              <dt className="mt-1 text-xs text-fog">{s.label}</dt>
+              <dd className="text-2xl font-medium text-fg md:text-3xl">{s.value}</dd>
+              <dt className="mt-1 text-xs text-fg-subtle">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -54,7 +54,7 @@ export async function GitHubPulse() {
         {data.languages.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-2">
             {data.languages.map((l) => (
-              <span key={l.name} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-mist">
+              <span key={l.name} className="rounded-sm border border-rule px-3 py-1 text-xs text-fg-muted">
                 {l.name}
               </span>
             ))}
@@ -69,13 +69,13 @@ export async function GitHubPulse() {
               href={r.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group glass flex h-full flex-col justify-between gap-3 rounded-2xl p-5 transition-colors hover:border-signal/50"
+              className="group panel flex h-full flex-col justify-between gap-3 rounded-md p-5 transition-colors hover:border-accent/50"
             >
               <div>
-                <p className="font-mono text-sm text-paper group-hover:text-signal">{r.name}</p>
-                {r.description && <p className="mt-1 line-clamp-2 text-sm text-fog">{r.description}</p>}
+                <p className="text-sm text-fg group-hover:text-accent">{r.name}</p>
+                {r.description && <p className="mt-1 line-clamp-2 text-sm text-fg-subtle">{r.description}</p>}
               </div>
-              <p className="flex gap-4 font-mono text-xs text-fog">
+              <p className="flex gap-4 text-xs text-fg-subtle">
                 {r.language && <span>{r.language}</span>}
                 <span>updated {timeAgo(r.pushed_at)}</span>
               </p>

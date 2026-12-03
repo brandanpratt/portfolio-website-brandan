@@ -1,59 +1,81 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@theme {
-  --color-ink: #11100e;
-  --color-ink-2: #171512;
-  --color-surface: #1e1b18;
-  --color-line: #2d2823;
-  --color-fog: #948b7e;
-  --color-mist: #d0c8bc;
-  --color-paper: #f4efe6;
-  --color-signal: #e6a968;
-  --color-aqua: #78b8a0;
-  --color-sun: #f0c975;
+/*
+ * Design tokens, three layers (see docs/brand-guidelines.md):
+ *   1. Primitives  raw values, never used in components directly
+ *   2. Semantic    what a value is for; these become Tailwind utilities
+ *   3. Component   per-component values built from semantic tokens
+ */
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
-
-  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
-  --animate-rise: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: none; }
-  }
+/* 1. Primitives */
+:root {
+  --p-zinc-0: #ffffff;
+  --p-zinc-50: #fafafa;
+  --p-zinc-100: #f4f4f5;
+  --p-zinc-200: #e4e4e7;
+  --p-zinc-600: #52525b;
+  --p-zinc-700: #3f3f46;
+  --p-zinc-950: #09090b;
+  --p-blue-600: #2563eb;
+  --p-blue-700: #1d4ed8;
 }
 
+/* 2. Semantic */
+@theme inline {
+  --color-canvas: var(--p-zinc-50);
+  --color-canvas-2: var(--p-zinc-100);
+  --color-surface: var(--p-zinc-0);
+  --color-rule: var(--p-zinc-200);
+  --color-fg: var(--p-zinc-950);
+  --color-fg-muted: var(--p-zinc-700);
+  --color-fg-subtle: var(--p-zinc-600);
+  --color-accent: var(--p-blue-600);
+  --color-accent-strong: var(--p-blue-700);
+  --color-on-accent: var(--p-zinc-0);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+/* 3. Component */
 :root {
-  color-scheme: dark;
+  --button-radius: var(--radius-md);
+  --button-height: 2.75rem; /* 44px minimum target */
+  --header-height: 4rem;
+  color-scheme: light;
 }
 
 html {
-  background: var(--color-ink);
+  background: var(--color-canvas);
   scroll-behavior: auto;
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-mist);
+  background: var(--color-canvas);
+  color: var(--color-fg-muted);
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-fg);
+  text-wrap: balance;
+}
+
 ::selection {
-  background: color-mix(in oklab, var(--color-signal) 35%, transparent);
-  color: var(--color-paper);
+  background: color-mix(in oklab, var(--color-accent) 20%, transparent);
+  color: var(--color-fg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 /* Lenis */
@@ -63,33 +85,22 @@ html.lenis, html.lenis body { height: auto; }
 
 @utility container-page {
   width: 100%;
-  max-width: 76rem;
+  max-width: 80rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
-    padding-inline: 2rem;
+    padding-inline: 2.5rem;
   }
 }
 
+/* Small label above headings and in tables: sans, caps, tracked. */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-signal);
-}
-
-@utility glass {
-  background: color-mix(in oklab, var(--color-surface) 78%, transparent);
-  border: 1px solid var(--color-line);
-  backdrop-filter: blur(14px);
-}
-
-@utility text-glow {
-  background: linear-gradient(105deg, var(--color-paper) 15%, var(--color-signal) 65%, var(--color-sun));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-fg-subtle);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -98,4 +109,10 @@ html.lenis, html.lenis body { height: auto; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Flat bordered surface: replaces the old blurred "glass" card. */
+@utility panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
 }

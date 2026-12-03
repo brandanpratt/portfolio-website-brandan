@@ -4,7 +4,7 @@ import { site } from "../data/site";
 import { payments } from "../data/services";
 import { InquiryForm } from "../components/contact/InquiryForm";
 import { CalEmbed } from "../components/contact/CalEmbed";
-import { PageHeader, Serif } from "../components/ui/Section";
+import { PageHeader } from "../components/ui/Section";
 import { Reveal } from "../components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title={<>Let&apos;s talk about <Serif>what you&apos;re building.</Serif></>}
+        title={<>Let&apos;s talk about what you&apos;re building.</>}
         intro="Book a quick intro call or send a message below — I'll get back to you within one business day."
       />
 
@@ -32,14 +32,14 @@ export default function ContactPage() {
       <section className="container-page mt-20 grid gap-12 md:grid-cols-[1fr_2fr]">
         <Reveal>
           <p className="eyebrow mb-4">Or send an inquiry</p>
-          <h2 className="text-3xl font-medium text-paper">Prefer to write it down?</h2>
-          <ul className="mt-8 space-y-5 text-fog">
-            <li><span className="block font-mono text-xs uppercase tracking-widest">Email</span><a href={`mailto:${site.email}`} className="text-paper hover:text-signal">{site.email}</a></li>
-            <li><span className="block font-mono text-xs uppercase tracking-widest">Based in</span><span className="text-paper">{site.location} · US Eastern</span></li>
-            <li><span className="block font-mono text-xs uppercase tracking-widest">Payment</span><span className="text-paper">{payments.summary}</span></li>
+          <h2 className="text-3xl font-medium text-fg">Prefer to write it down?</h2>
+          <ul className="mt-8 space-y-5 text-fg-subtle">
+            <li><span className="block eyebrow">Email</span><a href={`mailto:${site.email}`} className="text-fg hover:text-accent">{site.email}</a></li>
+            <li><span className="block eyebrow">Based in</span><span className="text-fg">{site.location} · US Eastern</span></li>
+            <li><span className="block eyebrow">Payment</span><span className="text-fg">{payments.summary}</span></li>
             <li className="flex gap-4 pt-2">
-              <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">LinkedIn</a>
-              <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">GitHub</a>
+              <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">LinkedIn</a>
+              <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">GitHub</a>
             </li>
           </ul>
         </Reveal>
