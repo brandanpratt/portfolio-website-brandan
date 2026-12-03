@@ -12,7 +12,7 @@ const options = [
 function embedUrl(url: string) {
   const u = new URL(url);
   u.searchParams.set("embed", "true");
-  u.searchParams.set("theme", "light");
+  u.searchParams.set("theme", "dark");
   u.searchParams.set("layout", "month_view");
   return u.toString();
 }
@@ -43,7 +43,7 @@ export function CalEmbed() {
           </button>
         ))}
       </div>
-      <div className="overflow-hidden rounded-md border border-rule bg-surface">
+      <div className="overflow-hidden rounded-md border border-rule bg-canvas-2">
         <iframe
           key={current.key}
           src={embedUrl(current.url)}
@@ -54,7 +54,7 @@ export function CalEmbed() {
       </div>
       <p className="mt-3 text-sm text-fg-subtle">
         Calendar not loading?{" "}
-        <a href={current.url} target="_blank" rel="noopener noreferrer" className="text-accent underline">
+        <a href={current.url} target="_blank" rel="noopener noreferrer" className="link-accent underline">
           Open it on Cal.com
         </a>
         .

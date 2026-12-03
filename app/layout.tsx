@@ -1,22 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL, site } from "./data/site";
-import { Header } from "./components/layout/Header";
-import { Footer } from "./components/layout/Footer";
-import { SmoothScroll } from "./components/layout/SmoothScroll";
+import { Spotlight } from "./components/layout/Spotlight";
 import { AskBrandan } from "./components/chat/AskBrandan";
 import { JsonLd, siteGraph } from "./lib/jsonld";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
-const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const viewport: Viewport = {
-  themeColor: "#fafafa",
-  colorScheme: "light",
+  themeColor: "#0b1424",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -70,20 +67,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${spaceGrotesk.variable} ${geistMono.variable}`}>
-      <body className="min-h-dvh font-sans antialiased">
+    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
+      <body className="relative min-h-dvh font-sans antialiased selection:text-fg">
         <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:font-medium focus:text-on-accent"
         >
           Skip to content
         </a>
         <JsonLd data={siteGraph} />
-        <SmoothScroll>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </SmoothScroll>
+        <Spotlight />
+        {children}
         <AskBrandan />
         <Analytics />
         <SpeedInsights />

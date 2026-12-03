@@ -10,65 +10,63 @@
 
 /* 1. Primitives */
 :root {
-  --p-zinc-0: #ffffff;
-  --p-zinc-50: #fafafa;
-  --p-zinc-100: #f4f4f5;
-  --p-zinc-200: #e4e4e7;
-  --p-zinc-600: #52525b;
-  --p-zinc-700: #3f3f46;
-  --p-zinc-950: #09090b;
-  --p-blue-600: #2563eb;
-  --p-blue-700: #1d4ed8;
+  --p-navy-950: #0b1424;
+  --p-navy-900: #111c30;
+  --p-slate-800: #1e293b;
+  --p-slate-700: #334155;
+  --p-slate-500: #64748b;
+  --p-slate-400: #94a3b8;
+  --p-slate-200: #e2e8f0;
+  --p-gold-300: #fcd34d;
+  --p-gold-200: #fde68a;
 }
 
 /* 2. Semantic */
 @theme inline {
-  --color-canvas: var(--p-zinc-50);
-  --color-canvas-2: var(--p-zinc-100);
-  --color-surface: var(--p-zinc-0);
-  --color-rule: var(--p-zinc-200);
-  --color-fg: var(--p-zinc-950);
-  --color-fg-muted: var(--p-zinc-700);
-  --color-fg-subtle: var(--p-zinc-600);
-  --color-accent: var(--p-blue-600);
-  --color-accent-strong: var(--p-blue-700);
-  --color-on-accent: var(--p-zinc-0);
+  --color-canvas: var(--p-navy-950);
+  --color-canvas-2: var(--p-navy-900);
+  --color-surface: rgb(30 41 59 / 0.5);
+  --color-rule: var(--p-slate-800);
+  --color-fg: var(--p-slate-200);
+  --color-fg-muted: var(--p-slate-400);
+  --color-fg-subtle: var(--p-slate-500);
+  --color-accent: var(--p-gold-300);
+  --color-accent-strong: var(--p-gold-200);
+  --color-on-accent: var(--p-navy-950);
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
 }
 
 /* 3. Component */
 :root {
   --button-radius: var(--radius-md);
   --button-height: 2.75rem; /* 44px minimum target */
-  --header-height: 4rem;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
   background: var(--color-canvas);
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--color-canvas);
   color: var(--color-fg-muted);
+  line-height: 1.625;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
   color: var(--color-fg);
   text-wrap: balance;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-accent) 20%, transparent);
+  background: color-mix(in oklab, var(--color-accent) 30%, transparent);
   color: var(--color-fg);
 }
 
@@ -78,41 +76,49 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-sm);
 }
 
-/* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* Small uppercase label: section headings, table headers, metadata. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+}
 
-@utility container-page {
-  width: 100%;
-  max-width: 80rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
+/* Tech tag. */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: var(--color-accent);
+}
+
+/* Flat bordered surface for forms and dialogs. */
+@utility panel {
+  background: var(--color-canvas-2);
+  border: 1px solid var(--color-rule);
+}
+
+/* Accent text link with an underline on hover. */
+@utility link-accent {
+  color: var(--color-fg);
+  font-weight: 500;
+  transition: color 150ms;
+  &:hover, &:focus-visible {
+    color: var(--color-accent);
   }
 }
 
-/* Small label above headings and in tables: sans, caps, tracked. */
-@utility eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-fg-subtle);
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* Flat bordered surface: replaces the old blurred "glass" card. */
-@utility panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-rule);
 }

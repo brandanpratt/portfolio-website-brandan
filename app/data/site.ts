@@ -26,10 +26,3 @@ export const site = {
   },
   githubUser: "brandanpratt",
 } as const;
-
-export const nav = [
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Writing" },
-] as const;
