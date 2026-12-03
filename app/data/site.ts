@@ -8,7 +8,7 @@ export const site = {
   title: "Software Developer",
   tagline: "I build fast, reliable software for the web.",
   description:
-    "Brandan Pratt is a full-stack software developer based in Nassau, The Bahamas, building production web applications, APIs, and digital systems for teams in the Caribbean and remotely worldwide.",
+    "Brandan Pratt is a software developer in Nassau, The Bahamas, with 5+ years building enterprise web applications, REST API integrations and database-driven systems for government and private-sector teams.",
   location: "Nassau, The Bahamas",
   timezone: "America/Nassau",
   availability: "Open to new roles & select projects",

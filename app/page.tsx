@@ -2,14 +2,16 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { site } from "./data/site";
 import { featuredProjects, type Project } from "./data/projects";
-import { education, experience, governmentProjectCount, governmentWork } from "./data/experience";
+import { education, experience } from "./data/experience";
+import { toolkit } from "./data/techStack";
 import { getAllPosts } from "./lib/blog";
 import { Intro } from "./components/home/Intro";
-import { Card, CardList, MoreLink } from "./components/home/Card";
+import { Card, CardList, MoreLink, Tags } from "./components/home/Card";
 
 const sections = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "toolkit", label: "Toolkit" },
   { id: "projects", label: "Projects" },
   { id: "writing", label: "Writing" },
 ] as const;
@@ -59,7 +61,6 @@ function Thumb({ project }: { project: Project }) {
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);
-  const [current, ...past] = experience;
 
   return (
     <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
@@ -70,20 +71,21 @@ export default function Home() {
           <HomeSection id="about" label="About">
             <div className="space-y-4">
               <p>
-                I&apos;m a full-stack developer who likes owning the whole system, from SQL schemas and REST APIs to the
-                interface people actually click. For the past {site.yearsExperience}+ years I&apos;ve built software that
-                has to hold up in production: insurance platforms, an HR SaaS product, and national digital services for{" "}
-                <span className="font-medium text-fg">The Bahamas</span>.
+                I&apos;m a software developer who likes owning the whole system, from SQL schemas and REST APIs to the
+                interface people actually click. For the past {site.yearsExperience}+ years I&apos;ve built and supported
+                software that has to hold up in production: insurance platforms, an HR SaaS product, and national digital
+                services for <span className="font-medium text-fg">The Bahamas</span>.
               </p>
               <p>
-                Right now I&apos;m a developer in the <span className="font-medium text-fg">Ministry of Economic Affairs&apos; Digital Transformation Unit</span>,
-                where I build citizen-facing portals, API integrations and SQL-backed internal tools under formal change
-                management. Before that I shipped features on <A href="/work/triblockhr">TriblockHR</A> at Plato Alpha
-                Designs and looked after its Linux servers, and started out maintaining insurance systems at Bahamas First.
+                I&apos;m currently a developer at the <span className="font-medium text-fg">Ministry of Innovation &amp; National Development</span>.
+                Before that I spent three years as a software engineer in the Ministry of Economic Affairs&apos; Digital
+                Transformation Unit, building citizen-facing portals, API integrations and SQL-backed internal tools. At
+                Plato Alpha Designs I shipped features on <A href="/work/triblockhr">TriblockHR</A> and automated flight and
+                shipping schedules into a TV channel&apos;s broadcast feed, and I started out at Bahamas First as an intern.
               </p>
               <p>
-                Outside the day job I build data projects like a{" "}
-                <A href="/work/bahamas-election-analytics">live election analytics dashboard</A>, and write about{" "}
+                Outside the day job I&apos;m growing into data engineering, with projects like a{" "}
+                <A href="/work/bahamas-election-analytics">live election analytics dashboard</A>, and I write about{" "}
                 <A href="/blog">shipping software with AI</A> without the hype. I studied network engineering at{" "}
                 {education.school.replace(" & ", " and ")}.
               </p>
@@ -96,40 +98,56 @@ export default function Home() {
 
           <HomeSection id="experience" label="Experience">
             <CardList>
-              <Card
-                aside={`${current.start} — ${current.end}`}
-                title={`${current.title} · ${current.org}`}
-                subtitle={current.unit}
-              >
-                <p>
-                  {current.highlights[0]} Contributed to {governmentProjectCount} national systems spanning{" "}
-                  {governmentWork.map((g) => g.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.
-                </p>
-                <ul className="mt-2 space-y-1">
-                  {current.highlights.slice(1).map((h) => (
-                    <li key={h} className="flex gap-2">
-                      <span aria-hidden className="text-accent">▹</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-              {past.map((r) => (
-                <Card key={r.org} aside={`${r.start} — ${r.end}`} title={`${r.title} · ${r.org}`} subtitle={r.unit}>
-                  <ul className="space-y-1">
-                    {r.highlights.map((h) => (
-                      <li key={h} className="flex gap-2">
-                        <span aria-hidden className="text-accent">▹</span>
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
+              {experience.map((r) => (
+                <Card
+                  key={r.org}
+                  aside={`${r.earlier?.start ?? r.start} — ${r.end}`}
+                  title={`${r.title} · ${r.org}`}
+                  subtitle={
+                    (r.unit || r.type || r.earlier) && (
+                      <>
+                        <span className="block text-sm">{[r.unit, r.type].filter(Boolean).join(" · ")}</span>
+                        {r.earlier && <span className="block text-sm">Previously {r.earlier.title}</span>}
+                      </>
+                    )
+                  }
+                  tags={r.stack}
+                >
+                  {(r.summary || r.highlights.length > 0) && (
+                    <>
+                      {r.summary && <p>{r.summary}</p>}
+                      {r.highlights.length > 0 && (
+                        <ul className={`space-y-1 ${r.summary ? "mt-2" : ""}`}>
+                          {r.highlights.map((h) => (
+                            <li key={h} className="flex gap-2">
+                              <span aria-hidden className="text-accent">▹</span>
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  )}
                 </Card>
               ))}
             </CardList>
             <MoreLink href={site.resume} external>
               View Full Résumé
             </MoreLink>
+          </HomeSection>
+
+          <HomeSection id="toolkit" label="Toolkit">
+            <p className="mb-8">The languages, frameworks and tools I use day to day.</p>
+            <dl className="space-y-6">
+              {toolkit.map((g) => (
+                <div key={g.label} className="grid gap-1 sm:grid-cols-8 sm:gap-8 md:gap-4">
+                  <dt className="pt-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle sm:col-span-2">{g.label}</dt>
+                  <dd className="sm:col-span-6">
+                    <Tags items={g.items} label={g.label} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </HomeSection>
 
           <HomeSection id="projects" label="Projects">
