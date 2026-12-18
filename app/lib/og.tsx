@@ -44,7 +44,7 @@ export function ogImage({ eyebrow, title, footer }: { eyebrow: string; title: st
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", marginTop: 40, fontSize: 24, color: C.muted }}>
             <span>Brandan Pratt</span>
-            <span style={{ color: C.accent }}>{footer ?? "Software Developer · Nassau, The Bahamas"}</span>
+            <span style={{ color: C.accent }}>{footer ?? "Software Engineer · Nassau, The Bahamas"}</span>
           </div>
         </div>
       </div>

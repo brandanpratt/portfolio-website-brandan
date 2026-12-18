@@ -17,22 +17,59 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "bahamas-election-analytics",
-    title: "Bahamas Election Analytics 2026",
-    client: "Personal project",
+    slug: "data-pipeline-analytics-platform",
+    title: "Data Pipeline & Analytics Platform",
+    client: "Selected technical project",
     category: "AI & Data",
-    year: "2026",
     summary:
-      "A live election analytics platform: real-time constituency data streamed from APIs into Snowflake and surfaced on an interactive geospatial dashboard.",
+      "Built an end-to-end data pipeline and analytics architecture utilizing structured streaming for large-scale data processing.",
     problem:
-      "Election night coverage in The Bahamas relies on scattered updates. There was no single live view of seat counts, constituency results and party performance.",
+      "Large, continuously arriving datasets need to be ingested, cleaned and made queryable without slow, error-prone batch reloads.",
     approach: [
-      "Python ingestion pipelines pull constituency results from election APIs in near real time.",
-      "Data is warehoused in Snowflake with analytics marts for seats, turnout and party performance.",
-      "A Streamlit + Plotly dashboard renders GeoJSON constituency maps with auto-refreshing seat tracking.",
+      "Structured streaming ingestion with PySpark for continuous, large-scale processing.",
+      "Delta Lake storage layers for reliable, versioned tables that can be safely reprocessed.",
+      "Spark SQL transformations that turn raw data into analytics-ready models.",
     ],
     outcome:
-      "A publicly deployed, auto-refreshing dashboard that turns raw election feeds into an at-a-glance national picture.",
+      "A repeatable pipeline and analytics architecture that takes data from raw ingestion to queryable, analysis-ready tables.",
+    stack: ["PySpark", "Delta Lake", "Spark SQL", "Structured Streaming"],
+    images: [],
+    featured: true,
+  },
+  {
+    slug: "ai-workflow-automation-suite",
+    title: "AI & Workflow Automation Suite",
+    client: "Selected technical project",
+    category: "AI & Data",
+    summary:
+      "Engineered automated webhook pipelines and LLM-powered workflows integrating external APIs to streamline business processes.",
+    problem:
+      "Repetitive, multi-step business processes were handled by hand across disconnected tools and services.",
+    approach: [
+      "Webhook-driven pipelines that react to events from external systems.",
+      "LLM-powered steps using the OpenAI API to process and route information.",
+      "Workflow orchestration in n8n with TypeScript for custom integration logic.",
+    ],
+    outcome: "Automated workflows that connect external APIs and cut manual work out of routine business processes.",
+    stack: ["TypeScript", "OpenAI API", "n8n", "Webhooks", "REST APIs"],
+    images: [],
+    featured: true,
+  },
+  {
+    slug: "public-data-analytics",
+    title: "Public Data Analytics Tool",
+    client: "Personal project",
+    category: "AI & Data",
+    summary:
+      "Developed data-driven analytics workflows to structure, query, and visualize publicly available datasets.",
+    problem:
+      "Publicly available data is often scattered across sources and formats, which makes it hard to query or see at a glance.",
+    approach: [
+      "Python ingestion workflows that collect and structure public data from APIs.",
+      "A cloud data warehouse with analytics models for querying and aggregation.",
+      "An interactive dashboard with geospatial views and auto-refreshing charts.",
+    ],
+    outcome: "A publicly deployed dashboard that turns raw public data into a clear, queryable picture.",
     stack: ["Python", "Pandas", "SQLAlchemy", "Snowflake", "Streamlit", "Plotly", "GeoJSON", "REST APIs"],
     images: [
       "/projects/data-projects/bahamas-election-1.png",
@@ -41,26 +78,6 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://bahamas-election-analytics.streamlit.app/",
     repoUrl: "https://github.com/brandanpratt/bahamas-election-analytics",
-    featured: true,
-  },
-  {
-    slug: "employee-id-system",
-    title: "Employee ID Management System",
-    client: "Public-sector agency, The Bahamas",
-    category: "Government",
-    summary:
-      "A centralised system for registering staff, collecting photos and generating print-ready ID cards automatically.",
-    problem:
-      "Employee ID issuance across a large public-sector workforce was manual, slow and hard to audit.",
-    approach: [
-      "Built an employee registration and verification flow with photo submission.",
-      "Generated ID cards dynamically from templates, with batch printing.",
-      "Added an admin back office with role-based access, category and position management and advanced search.",
-    ],
-    outcome:
-      "One source of truth for employee identity data and a repeatable, auditable card-printing workflow, delivered through the Digital Transformation Unit.",
-    stack: ["PHP", "JavaScript", "MariaDB", "PDF generation", "Role-based access"],
-    images: [],
     featured: true,
   },
   {
@@ -87,7 +104,6 @@ export const projects: Project[] = [
       "/projects/triblock-performancereview.png",
     ],
     liveUrl: "https://triblockhr.net/",
-    featured: true,
   },
   {
     slug: "retail-data-migration",

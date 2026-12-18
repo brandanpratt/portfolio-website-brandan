@@ -13,14 +13,18 @@ const socials = [
 
 export function Intro({ sections }: { sections: readonly NavItem[] }) {
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
+    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24 lg:[@media(max-height:860px)]:py-10">
       <div>
         <h1 className="text-4xl font-bold tracking-tight text-fg sm:text-5xl">
           <Link href="/">{site.name}</Link>
         </h1>
         <h2 className="mt-3 text-lg font-medium tracking-tight text-fg sm:text-xl">{site.title}</h2>
-        <p className="mt-4 max-w-xs leading-normal">
-          I build reliable web applications, APIs and national digital services, from Nassau to anywhere.
+        <p className="mt-4 max-w-md leading-normal">{site.summary}</p>
+        <p className="mt-5 max-w-md border-l-2 border-accent/60 pl-3 text-sm leading-normal text-fg">
+          {site.availability}{" "}
+          <a href={`mailto:${site.email}`} className="link-accent whitespace-nowrap">
+            {site.email}
+          </a>
         </p>
         <SectionNav items={sections} />
         <AskLink />

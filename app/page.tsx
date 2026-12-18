@@ -71,26 +71,28 @@ export default function Home() {
           <HomeSection id="about" label="About">
             <div className="space-y-4">
               <p>
-                I&apos;m a software developer who likes owning the whole system, from SQL schemas and REST APIs to the
-                interface people actually click. For the past {site.yearsExperience}+ years I&apos;ve built and supported
-                software that has to hold up in production: insurance platforms, an HR SaaS product, and national digital
-                services for <span className="font-medium text-fg">The Bahamas</span>.
+                I like owning the whole system, from SQL schemas and REST APIs to the interface people actually click.
+                For the past {site.yearsExperience}+ years I&apos;ve built and supported software that has to hold up in
+                production: public-sector web applications and service portals, digital identity and wallet components,
+                insurance systems and client platforms for <span className="font-medium text-fg">The Bahamas</span> and
+                beyond.
               </p>
               <p>
-                I&apos;m currently a developer at the <span className="font-medium text-fg">Ministry of Innovation &amp; National Development</span>.
-                Before that I spent three years as a software engineer in the Ministry of Economic Affairs&apos; Digital
-                Transformation Unit, building citizen-facing portals, API integrations and SQL-backed internal tools. At
-                Plato Alpha Designs I shipped features on <A href="/work/triblockhr">TriblockHR</A> and automated flight and
-                shipping schedules into a TV channel&apos;s broadcast feed, and I started out at Bahamas First as an intern.
+                I&apos;m currently a software engineer at the{" "}
+                <span className="font-medium text-fg">Ministry of Innovation and National Development</span>, working on
+                standards-based identity components, API contracts and OIDC integrations alongside international technical
+                partners. Before that I spent three years in the Ministry of Economic Affairs&apos; Digital Transformation
+                Unit building service portals, REST API integrations and SQL-backed reporting, after full-stack roles at
+                Plato Alpha Designs and Bahamas First General Insurance.
               </p>
               <p>
-                Outside the day job I&apos;m growing into data engineering, with projects like a{" "}
-                <A href="/work/bahamas-election-analytics">live election analytics dashboard</A>, and I write about{" "}
-                <A href="/blog">shipping software with AI</A> without the hype. I studied network engineering at{" "}
-                {education.school.replace(" & ", " and ")}.
+                Outside the day job I build data pipelines with PySpark and Delta Lake and LLM-powered automations with the
+                OpenAI API and n8n, and I write about <A href="/blog">shipping software with AI</A> without the hype. I
+                studied network engineering at {education.school.replace(" & ", " and ")}.
               </p>
               <p>
-                {site.availability}. I work US Eastern hours from {site.location}. The best way to reach me is{" "}
+                For contract work I collaborate asynchronously across EST/AST, with clearly scoped deliverables, written
+                updates and documented handover. The best way to reach me is{" "}
                 <A href={`mailto:${site.email}`}>email</A>, or <A href="/contact">book a short call</A>.
               </p>
             </div>
@@ -101,14 +103,11 @@ export default function Home() {
               {experience.map((r) => (
                 <Card
                   key={r.org}
-                  aside={`${r.earlier?.start ?? r.start} — ${r.end}`}
+                  aside={`${r.start} — ${r.end}`}
                   title={`${r.title} · ${r.org}`}
                   subtitle={
-                    (r.unit || r.type || r.earlier) && (
-                      <>
-                        <span className="block text-sm">{[r.unit, r.type].filter(Boolean).join(" · ")}</span>
-                        {r.earlier && <span className="block text-sm">Previously {r.earlier.title}</span>}
-                      </>
+                    (r.unit || r.type) && (
+                      <span className="block text-sm">{[r.unit, r.type].filter(Boolean).join(" · ")}</span>
                     )
                   }
                   tags={r.stack}
@@ -130,6 +129,15 @@ export default function Home() {
                   )}
                 </Card>
               ))}
+            </CardList>
+            <h3 className="eyebrow mb-4 mt-12">Education</h3>
+            <CardList>
+              <Card
+                aside={`${education.start} — ${education.end}`}
+                title={`${education.program} · ${education.school}`}
+              >
+                <p>Relevant coursework: {education.coursework.join(", ")}.</p>
+              </Card>
             </CardList>
             <MoreLink href={site.resume} external>
               View Full Résumé
@@ -194,6 +202,12 @@ export default function Home() {
           )}
 
           <footer className="max-w-md pb-16 text-sm text-fg-subtle sm:pb-0">
+            <p className="mb-4 flex flex-wrap gap-x-4 gap-y-1">
+              <A href={`mailto:${site.email}`}>{site.email}</A>
+              <A href={site.links.github}>GitHub</A>
+              <A href={site.links.linkedin}>LinkedIn</A>
+            </p>
+            <p className="mb-2">© 2026 {site.name}. All rights reserved.</p>
             <p>
               Designed and built by {site.name}. Made with <A href="https://nextjs.org/">Next.js</A> and{" "}
               <A href="https://tailwindcss.com/">Tailwind CSS</A>, deployed on <A href="https://vercel.com/">Vercel</A>, set

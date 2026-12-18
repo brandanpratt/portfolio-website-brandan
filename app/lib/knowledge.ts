@@ -39,12 +39,12 @@ export function systemPrompt() {
 
 ## Who Brandan is
 ${site.description}
-- Location: ${site.location} (US Eastern time). Open to full-time software engineering roles and select freelance/contract projects worldwide.
-- Positioning: Software developer with over ${site.yearsExperience} years building enterprise web applications, REST API integrations and database-driven systems across government, insurance and SaaS, plus production support. Growing interest in data engineering.
+- Location: ${site.location} (EST/AST). ${site.availability} Prefers asynchronous collaboration and scoped, deliverable-based work.
+- Positioning: ${site.title}. ${site.summary}
 - Experience:
-${experience.map((r) => `  - ${r.title}${r.type ? ` (${r.type})` : ""}, ${r.org}${r.unit ? ` (${r.unit})` : ""}, ${r.start}–${r.end}${r.earlier ? `; earlier ${r.earlier.title}, ${r.earlier.start}–${r.earlier.end}` : ""}: ${[r.summary, ...r.highlights].filter(Boolean).join(" ")}${r.stack ? ` Tools: ${r.stack.join(", ")}.` : ""}`).join("\n")}
-- Government work: contributed to ${governmentProjectCount} national government digital projects in The Bahamas, covering: ${governmentWork.map((w) => w.title.toLowerCase()).join(", ")}. Do NOT name or guess specific government projects, ministries served or agencies; if asked, say the details are confidential and describe the work in general terms.
-- Education: ${education.detail}, ${education.school}. Coursework: ${education.coursework.join(", ")}. Certifications: ${education.certifications.join(", ")}.
+${experience.map((r) => `  - ${r.title}${r.type ? ` (${r.type})` : ""}, ${r.org}${r.unit ? ` (${r.unit})` : ""}, ${r.start}–${r.end}: ${[r.summary, ...r.highlights].filter(Boolean).join(" ")}${r.stack ? ` Tools: ${r.stack.join(", ")}.` : ""}`).join("\n")}
+- Government work: contributed to ${governmentProjectCount} national government digital projects in The Bahamas, covering: ${governmentWork.map((w) => w.title.toLowerCase()).join(", ")}. Do NOT name or guess specific government projects, platforms, vendors, internal repositories or agencies served; if asked, say the details are confidential and describe the work in general terms.
+- Education: ${education.program}, ${education.school}, ${education.start}–${education.end}. Relevant coursework: ${education.coursework.join(", ")}.
 - Toolkit: ${toolkit.map((g) => `${g.label}: ${g.items.join(", ")}`).join("; ")}.
 
 ## How he works
