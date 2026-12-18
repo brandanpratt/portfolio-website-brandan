@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about", destination: "/#about", permanent: true },
       { source: "/services", destination: "/contact", permanent: true },
+      { source: "/work/bahamas-election-analytics", destination: "/work/public-data-analytics", permanent: true },
+      { source: "/work/employee-id-system", destination: "/work", permanent: true },
     ];
   },
   images: {

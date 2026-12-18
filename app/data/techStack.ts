@@ -1,18 +1,30 @@
 /**
  * Tools Brandan works with, grouped for the Toolkit section.
- * Sources: résumé skills, LinkedIn role descriptions and the project data.
+ * Source: the December 2026 résumé's Technical Skills section.
  */
 export type ToolGroup = { label: string; items: string[] };
 
 export const toolkit: ToolGroup[] = [
-  { label: "Languages", items: ["JavaScript", "TypeScript", "PHP", "SQL", "Python", "Go"] },
-  { label: "Frameworks & APIs", items: ["Laravel", "React", "Next.js", "Node.js", "Tailwind CSS", "REST APIs", "Postman"] },
-  { label: "Databases & data", items: ["MySQL", "MariaDB", "PostgreSQL", "Snowflake", "Apache Airflow", "Pandas"] },
-  { label: "Infrastructure", items: ["Linux", "Docker", "AWS EC2", "AWS CodeDeploy", "GitHub", "Vercel"] },
-  { label: "AI tools", items: ["Claude", "Cursor", "ChatGPT", "Vercel AI SDK"] },
+  { label: "Languages", items: ["TypeScript", "JavaScript", "Java", "PHP", "SQL (Advanced)", "Python (Intermediate)"] },
   {
-    label: "Ways of working",
-    items: ["Requirements gathering", "Technical documentation", "Change management", "Production support"],
+    label: "Frameworks & APIs",
+    items: ["React", "React Native", "Node.js", "Laravel", "REST APIs", "OIDC", "API Contracts", "Postman"],
+  },
+  {
+    label: "Data & Databases",
+    items: ["MySQL", "MariaDB", "Database Design", "Query Optimization", "PySpark", "Delta Lake"],
+  },
+  {
+    label: "Infrastructure & DevOps",
+    items: ["Docker", "Kubernetes", "Linux Administration", "AWS EC2", "AWS CodeDeploy", "Vercel", "GitHub"],
+  },
+  {
+    label: "AI & Automation",
+    items: ["LLM API Integration (OpenAI)", "Workflow Automation (n8n)", "AI-Assisted Development (Cursor)"],
+  },
+  {
+    label: "Collaboration & Delivery",
+    items: ["Jira", "Confluence", "Slack", "Agile Sprint Planning", "Requirements Gathering", "Change Management"],
   },
 ];
 

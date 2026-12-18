@@ -43,7 +43,7 @@ export function SectionNav({ items }: { items: readonly NavItem[] }) {
 
   return (
     <nav className="hidden lg:block" aria-label="In-page jump links">
-      <ul className="mt-16 w-max">
+      <ul className="mt-16 w-max [@media(max-height:860px)]:mt-6">
         {items.map((item) => {
           const isActive = active === item.id;
           return (
@@ -51,7 +51,7 @@ export function SectionNav({ items }: { items: readonly NavItem[] }) {
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className="group flex items-center py-3"
+                className="group flex items-center py-3 [@media(max-height:860px)]:py-2"
               >
                 <span
                   className={`mr-4 h-px transition-all motion-reduce:transition-none group-hover:w-16 group-hover:bg-fg group-focus-visible:w-16 group-focus-visible:bg-fg ${

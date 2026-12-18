@@ -5,13 +5,17 @@ export const SITE_URL = (
 export const site = {
   name: "Brandan Pratt",
   shortName: "Brandan",
-  title: "Software Developer",
-  tagline: "I build fast, reliable software for the web.",
+  title: "Software Engineer | Full-Stack & API Integrations | Data Engineering",
+  /** Short form for tight spots (OG footer, page titles). */
+  role: "Software Engineer",
+  tagline: "Full-stack engineering, API integrations and data engineering.",
+  summary:
+    "Software Engineer with 5+ years of experience delivering enterprise web applications, digital identity solutions, and production support across government and private sector environments. Specialized in full-stack development, REST API integration, SQL optimization, and workflow automation.",
   description:
-    "Brandan Pratt is a software developer in Nassau, The Bahamas, with 5+ years building enterprise web applications, REST API integrations and database-driven systems for government and private-sector teams.",
+    "Brandan Pratt is a software engineer in Nassau, The Bahamas, with 5+ years delivering enterprise web applications, digital identity solutions, REST API integrations and SQL-backed systems. Available for part-time, asynchronous, and deliverable-based contract engagements.",
   location: "Nassau, The Bahamas",
   timezone: "America/Nassau",
-  availability: "Open to new roles & select projects",
+  availability: "Available for part-time, asynchronous, and deliverable-based contract engagements (EST/AST).",
   yearsExperience: 5,
   email: "brandan.pratt1@gmail.com",
   resume: "/brandan-pratt-resume.pdf",

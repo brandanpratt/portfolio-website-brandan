@@ -6,8 +6,6 @@ export type Role = {
   type?: string;
   start: string;
   end: string;
-  /** An earlier title at the same organisation, e.g. an internship before a hire. */
-  earlier?: { title: string; start: string; end: string };
   summary?: string;
   highlights: string[];
   /** Only tools confirmed for this role (LinkedIn, résumé or project data). */
@@ -26,12 +24,18 @@ export const governmentWork = [
 
 export const experience: Role[] = [
   {
-    org: "Ministry of Innovation & National Development",
-    title: "Software Developer",
-    type: "Contract",
+    org: "Ministry of Innovation and National Development",
+    unit: "MIND",
+    title: "Software Engineer",
     start: "Aug 2026",
     end: "Present",
-    highlights: [],
+    highlights: [
+      "Develop and customize frontend and backend components for national digital identity and digital wallet initiatives built on a modular, standards-based architecture using TypeScript, Java, React, and React Native.",
+      "Define, validate, and maintain API contracts, OIDC authentication integrations, and test vectors to ensure reliable, standards-compliant interoperability across services.",
+      "Support containerized application deployments and environment workflows utilizing Docker, Kubernetes, and Vercel.",
+      "Collaborate across cross-cultural teams with international technical partners and vendors, participating in agile sprint planning, technical alignment, and documentation via Jira, Confluence, and Slack.",
+    ],
+    stack: ["TypeScript", "Java", "React", "React Native", "OIDC", "Docker", "Kubernetes"],
   },
   {
     org: "Ministry of Economic Affairs",
@@ -40,54 +44,44 @@ export const experience: Role[] = [
     type: "Contract",
     start: "Aug 2023",
     end: "Aug 2026",
-    summary: `Built and supported government applications for the Digital Transformation Unit, contributing to ${governmentProjectCount} national systems spanning ${governmentWork
-      .map((g) => g.title.toLowerCase())
-      .join(", ")
-      .replace(/, ([^,]*)$/, " and $1")}.`,
     highlights: [
-      "Worked with stakeholders, analysts and leadership to turn requirements into working applications.",
-      "Built and supported REST API integrations between internal and public-facing systems.",
-      "Wrote and tuned the SQL behind backend logic, reporting workflows and data integrity in production.",
-      "Troubleshot production issues and supported the full SDLC, from development and testing to deployment and post-launch support.",
-      "Kept technical documentation current and shipped changes through formal change management.",
+      "Architected, developed, and maintained enterprise public-sector web applications and digital service portals.",
+      "Built and supported REST API integrations across internal and public-facing systems, ensuring reliable cross-platform data exchange.",
+      "Developed and optimized complex SQL queries across relational databases to support backend logic, reporting workflows, and production data integrity.",
+      "Identified, troubleshot, and resolved escalated production issues across application and infrastructure layers, maintaining high system stability under change-management governance.",
+      "Collaborated with analysts, stakeholders, and leadership to gather requirements, document technical architecture, and execute full SDLC releases.",
     ],
     stack: ["PHP", "JavaScript", "SQL", "MariaDB", "REST APIs"],
   },
   {
     org: "Plato Alpha Designs",
     title: "Full-Stack Developer",
-    type: "Full-time",
     start: "Aug 2022",
-    end: "Aug 2023",
-    earlier: { title: "Intern", start: "Jul 2022", end: "Aug 2022" },
+    end: "Jul 2023",
     highlights: [
-      "Built new features for TriblockHR, a proprietary HR management platform, using Laravel and React.",
-      "Built an automation that uploaded airport flight schedules and shipping times to Dropbox and fed them into REV TV's weather and advertising channel.",
-      "Automated application updates stored on AWS, cutting manual errors.",
-      "Maintained the REV website and ran Linux hosting: deployments, configuration, monitoring, SSL and vulnerability fixes.",
-      "As an intern, led a small team redesigning the Plato Alpha website, building a headless Laravel CMS for blogs, users and case studies.",
+      "Developed, maintained, and enhanced full-stack client web applications, including an internal business management platform supporting organizational workflows.",
+      "Administered Linux-based hosting environments, cloud deployments, SSL certificate management, and vulnerability remediation.",
+      "Built and maintained reliable deployment workflows and provided ongoing application and infrastructure-level troubleshooting.",
     ],
-    stack: ["Laravel", "React", "MySQL", "AWS", "Linux", "Dropbox API"],
+    stack: ["Laravel", "React", "MySQL", "AWS", "Linux"],
   },
   {
     org: "Bahamas First General Insurance",
     title: "Software Developer",
-    type: "Contract",
-    start: "Aug 2021",
+    start: "May 2021",
     end: "Jul 2022",
-    earlier: { title: "IT Intern", start: "May 2021", end: "Aug 2021" },
     highlights: [
-      "Automated product build processes, speeding up development.",
-      "Designed and built user interfaces and back-end features against business requirements.",
-      "Wrote technical documentation that kept work clear across development teams.",
-      "As an intern, built and configured insurance products on a development server from business analyst specifications.",
+      "Designed and implemented front-end and back-end application features aligned with business requirements and user needs.",
+      "Collaborated with cross-functional teams to ship features, resolve bugs, and maintain legacy production systems.",
+      "Produced clear technical documentation to streamline onboarding and long-term application maintenance.",
     ],
   },
 ];
 
 export const education = {
   school: "Bahamas Technical & Vocational Institute",
-  detail: "Associate's degree coursework in Network Engineering (completed), Aug 2020 – Jan 2023",
+  program: "Network Engineering",
+  start: "Aug 2020",
+  end: "Jan 2023",
   coursework: ["Linux Administration", "Database Management", "Python", "Java", "IT Fundamentals"],
-  certifications: ["CompTIA IT Fundamentals+ (ITF+), 2021"],
 } as const;

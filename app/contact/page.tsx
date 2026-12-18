@@ -9,7 +9,7 @@ import { SubpageShell } from "../components/layout/SubpageShell";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Brandan Pratt — full-stack software developer based in Nassau, The Bahamas. Book an intro call or send a message.",
+    "Get in touch with Brandan Pratt, a software engineer in Nassau, The Bahamas, available for part-time, asynchronous and deliverable-based contract engagements.",
   alternates: { canonical: "/contact" },
 };
 
@@ -17,7 +17,10 @@ export default function ContactPage() {
   return (
     <SubpageShell
       title="Get in touch"
-      intro="Hiring, collaborating, or have a project in mind? Book a quick call or send a message, and I'll get back to you within one business day."
+      intro={<>
+        <p>Have a scoped project or ongoing contract work in mind? Book a quick call or send a message, and I&apos;ll get back to you within one business day.</p>
+        <p className="mt-3 border-l-2 border-accent/60 pl-3 text-sm text-fg">{site.availability}</p>
+      </>}
     >
       <section id="book" className="scroll-mt-12">
         <h2 className="eyebrow mb-5">Book a call</h2>
@@ -34,7 +37,7 @@ export default function ContactPage() {
             </li>
             <li>
               <span className="block text-xs font-semibold uppercase tracking-wide text-fg-subtle">Based in</span>
-              <span className="text-fg">{site.location} · US Eastern</span>
+              <span className="text-fg">{site.location} · EST/AST</span>
             </li>
             <li>
               <span className="block text-xs font-semibold uppercase tracking-wide text-fg-subtle">Payment</span>
